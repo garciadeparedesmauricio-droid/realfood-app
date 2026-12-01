@@ -1,0 +1,393 @@
+// Generado con `npm run db:types` (Supabase CLI). No editar a mano.
+
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      allergens: {
+        Row: { code: string; name_es: string; sort_order: number }
+        Insert: { code: string; name_es: string; sort_order?: number }
+        Update: { code?: string; name_es?: string; sort_order?: number }
+        Relationships: []
+      }
+      diets: {
+        Row: { code: string; name_es: string; sort_order: number }
+        Insert: { code: string; name_es: string; sort_order?: number }
+        Update: { code?: string; name_es?: string; sort_order?: number }
+        Relationships: []
+      }
+      kitchen_equipment: {
+        Row: { code: string; icon: string | null; name_es: string; sort_order: number }
+        Insert: { code: string; icon?: string | null; name_es: string; sort_order?: number }
+        Update: { code?: string; icon?: string | null; name_es?: string; sort_order?: number }
+        Relationships: []
+      }
+      favorite_recipes: {
+        Row: { created_at: string; profile_id: string; recipe_id: string }
+        Insert: { created_at?: string; profile_id: string; recipe_id: string }
+        Update: { created_at?: string; profile_id?: string; recipe_id?: string }
+        Relationships: [
+          { foreignKeyName: "favorite_recipes_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "favorite_recipes_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
+      ingredient_allergens: {
+        Row: { allergen_code: string; ingredient_id: string }
+        Insert: { allergen_code: string; ingredient_id: string }
+        Update: { allergen_code?: string; ingredient_id?: string }
+        Relationships: [
+          { foreignKeyName: "ingredient_allergens_allergen_code_fkey"; columns: ["allergen_code"]; isOneToOne: false; referencedRelation: "allergens"; referencedColumns: ["code"] },
+          { foreignKeyName: "ingredient_allergens_ingredient_id_fkey"; columns: ["ingredient_id"]; isOneToOne: false; referencedRelation: "ingredients"; referencedColumns: ["id"] },
+        ]
+      }
+      ingredients: {
+        Row: {
+          aisle: Database["public"]["Enums"]["supermarket_aisle"]
+          carbs_100g: number
+          created_at: string
+          created_by: string | null
+          default_unit: Database["public"]["Enums"]["measure_unit"]
+          density_g_ml: number
+          fat_100g: number
+          fiber_100g: number
+          id: string
+          is_vegan: boolean
+          is_vegetarian: boolean
+          kcal_100g: number
+          name_es: string
+          notes_es: string | null
+          price_per_kg: number | null
+          processing_level: Database["public"]["Enums"]["processing_level"]
+          protein_100g: number
+          salt_100g: number
+          sat_fat_100g: number
+          slug: string
+          source: string | null
+          sugar_100g: number
+          unit_weight_g: number | null
+          updated_at: string
+        }
+        Insert: {
+          aisle?: Database["public"]["Enums"]["supermarket_aisle"]
+          carbs_100g?: number
+          created_at?: string
+          created_by?: string | null
+          default_unit?: Database["public"]["Enums"]["measure_unit"]
+          density_g_ml?: number
+          fat_100g?: number
+          fiber_100g?: number
+          id?: string
+          is_vegan?: boolean
+          is_vegetarian?: boolean
+          kcal_100g?: number
+          name_es: string
+          notes_es?: string | null
+          price_per_kg?: number | null
+          processing_level?: Database["public"]["Enums"]["processing_level"]
+          protein_100g?: number
+          salt_100g?: number
+          sat_fat_100g?: number
+          slug?: string
+          source?: string | null
+          sugar_100g?: number
+          unit_weight_g?: number | null
+          updated_at?: string
+        }
+        Update: Partial<Database["public"]["Tables"]["ingredients"]["Insert"]>
+        Relationships: [
+          { foreignKeyName: "ingredients_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      packaged_product_allergens: {
+        Row: { allergen_code: string; product_id: string }
+        Insert: { allergen_code: string; product_id: string }
+        Update: { allergen_code?: string; product_id?: string }
+        Relationships: [
+          { foreignKeyName: "packaged_product_allergens_allergen_code_fkey"; columns: ["allergen_code"]; isOneToOne: false; referencedRelation: "allergens"; referencedColumns: ["code"] },
+          { foreignKeyName: "packaged_product_allergens_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "packaged_products"; referencedColumns: ["id"] },
+        ]
+      }
+      packaged_products: {
+        Row: {
+          aisle: Database["public"]["Enums"]["supermarket_aisle"]
+          barcode: string
+          brand: string | null
+          carbs_100g: number | null
+          classification_reason_es: string | null
+          created_at: string
+          fat_100g: number | null
+          fiber_100g: number | null
+          id: string
+          image_path: string | null
+          ingredient_id: string | null
+          ingredients_text: string | null
+          kcal_100g: number | null
+          name_es: string
+          processing_level: Database["public"]["Enums"]["processing_level"] | null
+          protein_100g: number | null
+          reviewed_at: string | null
+          salt_100g: number | null
+          sat_fat_100g: number | null
+          source: string
+          sugar_100g: number | null
+          updated_at: string
+        }
+        Insert: {
+          aisle?: Database["public"]["Enums"]["supermarket_aisle"]
+          barcode: string
+          brand?: string | null
+          carbs_100g?: number | null
+          classification_reason_es?: string | null
+          created_at?: string
+          fat_100g?: number | null
+          fiber_100g?: number | null
+          id?: string
+          image_path?: string | null
+          ingredient_id?: string | null
+          ingredients_text?: string | null
+          kcal_100g?: number | null
+          name_es: string
+          processing_level?: Database["public"]["Enums"]["processing_level"] | null
+          protein_100g?: number | null
+          reviewed_at?: string | null
+          salt_100g?: number | null
+          sat_fat_100g?: number | null
+          source?: string
+          sugar_100g?: number | null
+          updated_at?: string
+        }
+        Update: Partial<Database["public"]["Tables"]["packaged_products"]["Insert"]>
+        Relationships: [
+          { foreignKeyName: "packaged_products_ingredient_id_fkey"; columns: ["ingredient_id"]; isOneToOne: false; referencedRelation: "ingredients"; referencedColumns: ["id"] },
+        ]
+      }
+      product_scans: {
+        Row: { id: number; product_id: string; profile_id: string; scanned_at: string }
+        Insert: { id?: never; product_id: string; profile_id: string; scanned_at?: string }
+        Update: { id?: never; product_id?: string; profile_id?: string; scanned_at?: string }
+        Relationships: [
+          { foreignKeyName: "product_scans_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "packaged_products"; referencedColumns: ["id"] },
+          { foreignKeyName: "product_scans_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      profile_allergens: {
+        Row: { allergen_code: string; profile_id: string }
+        Insert: { allergen_code: string; profile_id: string }
+        Update: { allergen_code?: string; profile_id?: string }
+        Relationships: []
+      }
+      profile_diets: {
+        Row: { diet_code: string; profile_id: string }
+        Insert: { diet_code: string; profile_id: string }
+        Update: { diet_code?: string; profile_id?: string }
+        Relationships: []
+      }
+      profile_equipment: {
+        Row: { equipment_code: string; profile_id: string }
+        Insert: { equipment_code: string; profile_id: string }
+        Update: { equipment_code?: string; profile_id?: string }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          activity_level: Database["public"]["Enums"]["activity_level"] | null
+          avatar_path: string | null
+          birth_date: string | null
+          created_at: string
+          default_servings: number
+          display_name: string | null
+          goal: Database["public"]["Enums"]["nutrition_goal"]
+          height_cm: number | null
+          id: string
+          meals_per_day: number
+          onboarding_completed: boolean
+          role: Database["public"]["Enums"]["user_role"]
+          sex: Database["public"]["Enums"]["biological_sex"] | null
+          updated_at: string
+          weight_kg: number | null
+        }
+        Insert: {
+          activity_level?: Database["public"]["Enums"]["activity_level"] | null
+          avatar_path?: string | null
+          birth_date?: string | null
+          created_at?: string
+          default_servings?: number
+          display_name?: string | null
+          goal?: Database["public"]["Enums"]["nutrition_goal"]
+          height_cm?: number | null
+          id: string
+          meals_per_day?: number
+          onboarding_completed?: boolean
+          role?: Database["public"]["Enums"]["user_role"]
+          sex?: Database["public"]["Enums"]["biological_sex"] | null
+          updated_at?: string
+          weight_kg?: number | null
+        }
+        Update: Partial<Database["public"]["Tables"]["profiles"]["Insert"]>
+        Relationships: []
+      }
+      recipe_diets: {
+        Row: { diet_code: string; recipe_id: string }
+        Insert: { diet_code: string; recipe_id: string }
+        Update: { diet_code?: string; recipe_id?: string }
+        Relationships: [
+          { foreignKeyName: "recipe_diets_diet_code_fkey"; columns: ["diet_code"]; isOneToOne: false; referencedRelation: "diets"; referencedColumns: ["code"] },
+          { foreignKeyName: "recipe_diets_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
+      recipe_equipment: {
+        Row: { equipment_code: string; recipe_id: string }
+        Insert: { equipment_code: string; recipe_id: string }
+        Update: { equipment_code?: string; recipe_id?: string }
+        Relationships: [
+          { foreignKeyName: "recipe_equipment_equipment_code_fkey"; columns: ["equipment_code"]; isOneToOne: false; referencedRelation: "kitchen_equipment"; referencedColumns: ["code"] },
+          { foreignKeyName: "recipe_equipment_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
+      recipe_ingredients: {
+        Row: {
+          created_at: string
+          grams: number
+          id: string
+          ingredient_id: string
+          is_optional: boolean
+          position: number
+          preparation_es: string | null
+          quantity: number
+          recipe_id: string
+          unit: Database["public"]["Enums"]["measure_unit"]
+        }
+        Insert: {
+          created_at?: string
+          grams?: number
+          id?: string
+          ingredient_id: string
+          is_optional?: boolean
+          position?: number
+          preparation_es?: string | null
+          quantity: number
+          recipe_id: string
+          unit?: Database["public"]["Enums"]["measure_unit"]
+        }
+        Update: Partial<Database["public"]["Tables"]["recipe_ingredients"]["Insert"]>
+        Relationships: [
+          { foreignKeyName: "recipe_ingredients_ingredient_id_fkey"; columns: ["ingredient_id"]; isOneToOne: false; referencedRelation: "ingredients"; referencedColumns: ["id"] },
+          { foreignKeyName: "recipe_ingredients_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
+      recipes: {
+        Row: {
+          author_id: string | null
+          carbs_per_serving: number
+          cook_minutes: number
+          cost_per_serving: number | null
+          created_at: string
+          description: string | null
+          difficulty: Database["public"]["Enums"]["recipe_difficulty"]
+          fat_per_serving: number
+          fiber_per_serving: number
+          id: string
+          image_path: string | null
+          is_public: boolean
+          is_vegan: boolean
+          is_vegetarian: boolean
+          kcal_per_serving: number
+          meal_types: Database["public"]["Enums"]["meal_type"][]
+          prep_minutes: number
+          processing_level: Database["public"]["Enums"]["processing_level"]
+          protein_per_serving: number
+          published_at: string | null
+          search_vector: unknown
+          servings: number
+          slug: string
+          status: Database["public"]["Enums"]["recipe_status"]
+          steps: Json
+          sugar_per_serving: number
+          tips_es: string | null
+          title: string
+          total_minutes: number | null
+          updated_at: string
+        }
+        Insert: {
+          author_id?: string | null
+          cook_minutes?: number
+          description?: string | null
+          difficulty?: Database["public"]["Enums"]["recipe_difficulty"]
+          image_path?: string | null
+          is_public?: boolean
+          meal_types?: Database["public"]["Enums"]["meal_type"][]
+          prep_minutes?: number
+          servings?: number
+          slug?: string
+          status?: Database["public"]["Enums"]["recipe_status"]
+          steps?: Json
+          tips_es?: string | null
+          title: string
+        }
+        Update: Partial<Omit<Database["public"]["Tables"]["recipes"]["Insert"], "author_id">>
+        Relationships: [
+          { foreignKeyName: "recipes_author_id_fkey"; columns: ["author_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+    }
+    Views: {
+      recipe_allergens: {
+        Row: { allergen_code: string | null; recipe_id: string | null }
+        Relationships: [
+          { foreignKeyName: "ingredient_allergens_allergen_code_fkey"; columns: ["allergen_code"]; isOneToOne: false; referencedRelation: "allergens"; referencedColumns: ["code"] },
+          { foreignKeyName: "recipe_ingredients_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
+    }
+    Functions: {
+      get_scaled_recipe_ingredients: {
+        Args: { p_recipe_id: string; p_servings: number }
+        Returns: {
+          aisle: Database["public"]["Enums"]["supermarket_aisle"]
+          grams: number
+          ingredient_id: string
+          is_optional: boolean
+          name_es: string
+          preparation_es: string | null
+          processing_level: Database["public"]["Enums"]["processing_level"]
+          quantity: number
+          unit: Database["public"]["Enums"]["measure_unit"]
+        }[]
+      }
+    }
+    Enums: {
+      activity_level: "sedentary" | "light" | "moderate" | "active" | "very_active"
+      biological_sex: "male" | "female"
+      meal_type: "breakfast" | "lunch" | "snack" | "dinner"
+      measure_unit: "g" | "kg" | "ml" | "l" | "unit" | "tbsp" | "tsp" | "pinch"
+      nutrition_goal: "fat_loss" | "maintenance" | "muscle_gain"
+      processing_level: "real_food" | "acceptable_processed" | "ultra_processed"
+      recipe_difficulty: "easy" | "medium" | "hard"
+      recipe_status: "draft" | "published" | "archived"
+      supermarket_aisle: "produce" | "meat_fish" | "dairy_eggs" | "refrigerated" | "bakery" | "pantry" | "frozen" | "other"
+      user_role: "user" | "editor" | "admin"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type PublicSchema = Database["public"]
+
+export type Tables<T extends keyof (PublicSchema["Tables"] & PublicSchema["Views"])> =
+  (PublicSchema["Tables"] & PublicSchema["Views"])[T] extends { Row: infer R } ? R : never
+
+export type TablesInsert<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Insert"]
+export type TablesUpdate<T extends keyof PublicSchema["Tables"]> = PublicSchema["Tables"][T]["Update"]
+export type Enums<T extends keyof PublicSchema["Enums"]> = PublicSchema["Enums"][T]

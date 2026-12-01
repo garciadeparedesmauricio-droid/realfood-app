@@ -5,7 +5,6 @@
 -- Aplicar desde el SQL Editor o con `supabase db push`.
 -- =============================================================================
 
--- -----------------------------------------------------------------------------
 drop policy "allergens_write_editors" on public.allergens;
 create policy "allergens_insert_editors" on public.allergens for insert to authenticated with check ((select private.is_editor()));
 create policy "allergens_update_editors" on public.allergens for update to authenticated using ((select private.is_editor())) with check ((select private.is_editor()));

@@ -1,0 +1,228 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ChefHat, Clock, Euro, Minus, Plus } from "lucide-react";
+
+import { MacroPills } from "@/components/macro-pills";
+import { ProcessingBadge } from "@/components/processing-badge";
+import { recipeImageUrl } from "@/components/recipe-card";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { DIFFICULTY, MEAL_TYPE, UNIT } from "@/lib/labels";
+import { createClient } from "@/lib/supabase/server";
+import { cn, formatEuro, formatMinutes, formatNumber } from "@/lib/utils";
+
+type Params = Promise<{ slug: string }>;
+type SearchParams = Promise<{ raciones?: string }>;
+
+type Step = { step: number; text: string; minutes?: number };
+
+const MIN_SERVINGS = 1;
+const MAX_SERVINGS = 24;
+
+async function getRecipe(slug: string) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("recipes")
+    .select(
+      "id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_diets(diets(code, name_es)), recipe_equipment(kitchen_equipment(code, name_es))",
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+  return { supabase, recipe: data };
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { slug } = await params;
+  const { recipe } = await getRecipe(slug);
+  return recipe
+    ? { title: recipe.title, description: recipe.description ?? undefined }
+    : { title: "Receta no encontrada" };
+}
+
+export default async function RecipePage({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}) {
+  const { slug } = await params;
+  const { raciones } = await searchParams;
+  const { supabase, recipe } = await getRecipe(slug);
+  if (!recipe) notFound();
+
+  const requested = Number.parseInt(raciones ?? "", 10);
+  const servings = Number.isFinite(requested)
+    ? Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, requested))
+    : recipe.servings;
+
+  const [{ data: ingredients }, { data: allergens }] = await Promise.all([
+    supabase.rpc("get_scaled_recipe_ingredients", {
+      p_recipe_id: recipe.id,
+      p_servings: servings,
+    }),
+    supabase
+      .from("recipe_allergens")
+      .select("allergens(code, name_es)")
+      .eq("recipe_id", recipe.id),
+  ]);
+
+  const steps = (Array.isArray(recipe.steps) ? recipe.steps : []) as Step[];
+  const image = recipeImageUrl(recipe.image_path);
+  const diets = recipe.recipe_diets.map((d) => d.diets).filter(Boolean);
+  const equipment = recipe.recipe_equipment.map((e) => e.kitchen_equipment).filter(Boolean);
+  const allergenNames = (allergens ?? []).map((a) => a.allergens?.name_es).filter(Boolean);
+
+  const servingsHref = (n: number) => `/recetas/${recipe.slug}?raciones=${n}`;
+
+  return (
+    <article className="mx-auto max-w-2xl space-y-6">
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" className="aspect-[16/10] w-full rounded-xl object-cover" />
+      )}
+
+      <header className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <ProcessingBadge level={recipe.processing_level} />
+          {recipe.is_vegan ? (
+            <Badge variant="secondary">Vegana</Badge>
+          ) : recipe.is_vegetarian ? (
+            <Badge variant="secondary">Vegetariana</Badge>
+          ) : null}
+          {diets.map((d) => (
+            <Badge key={d!.code} variant="outline">
+              {d!.name_es}
+            </Badge>
+          ))}
+        </div>
+        <h1 className="text-2xl font-bold tracking-tight">{recipe.title}</h1>
+        {recipe.description && <p className="text-muted-foreground">{recipe.description}</p>}
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <span className="inline-flex items-center gap-1">
+            <Clock className="size-4" aria-hidden />
+            {formatMinutes(recipe.total_minutes)}
+            {recipe.cook_minutes > 0 && ` (${recipe.prep_minutes} prep. + ${recipe.cook_minutes} cocción)`}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <ChefHat className="size-4" aria-hidden />
+            {DIFFICULTY[recipe.difficulty]}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <Euro className="size-4" aria-hidden />
+            {formatEuro(recipe.cost_per_serving)} por ración
+          </span>
+        </div>
+        {recipe.meal_types.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Ideal para: {recipe.meal_types.map((m) => MEAL_TYPE[m].toLowerCase()).join(", ")}
+          </p>
+        )}
+      </header>
+
+      <section className="space-y-2">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          Por ración
+        </h2>
+        <MacroPills
+          macros={{
+            kcal: recipe.kcal_per_serving,
+            protein: recipe.protein_per_serving,
+            carbs: recipe.carbs_per_serving,
+            fat: recipe.fat_per_serving,
+          }}
+        />
+        <p className="text-xs text-muted-foreground">
+          Fibra: {formatNumber(recipe.fiber_per_serving)} g. Valores orientativos.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-lg font-semibold">Ingredientes</h2>
+          <div className="flex items-center gap-2" aria-label="Número de raciones">
+            <Link
+              href={servingsHref(Math.max(MIN_SERVINGS, servings - 1))}
+              aria-label="Una ración menos"
+              aria-disabled={servings <= MIN_SERVINGS}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "icon" }),
+                "size-8",
+                servings <= MIN_SERVINGS && "pointer-events-none opacity-50",
+              )}
+              scroll={false}
+            >
+              <Minus aria-hidden />
+            </Link>
+            <span className="min-w-20 text-center text-sm font-medium tabular-nums">
+              {servings} {servings === 1 ? "ración" : "raciones"}
+            </span>
+            <Link
+              href={servingsHref(Math.min(MAX_SERVINGS, servings + 1))}
+              aria-label="Una ración más"
+              aria-disabled={servings >= MAX_SERVINGS}
+              className={cn(
+                buttonVariants({ variant: "outline", size: "icon" }),
+                "size-8",
+                servings >= MAX_SERVINGS && "pointer-events-none opacity-50",
+              )}
+              scroll={false}
+            >
+              <Plus aria-hidden />
+            </Link>
+          </div>
+        </div>
+        <ul className="divide-y rounded-xl border">
+          {(ingredients ?? []).map((ing) => {
+            const unit = UNIT[ing.unit];
+            return (
+              <li key={ing.ingredient_id} className="flex items-baseline justify-between gap-3 px-4 py-2.5">
+                <span>
+                  <span className="font-medium">{ing.name_es}</span>
+                  {ing.preparation_es && (
+                    <span className="text-muted-foreground">, {ing.preparation_es}</span>
+                  )}
+                  {ing.is_optional && <span className="text-muted-foreground"> (opcional)</span>}
+                </span>
+                <span className="shrink-0 text-sm tabular-nums text-muted-foreground">
+                  {formatNumber(ing.quantity)} {ing.quantity === 1 ? unit.one : unit.many}
+                  {ing.unit !== "g" && ing.unit !== "kg" && ` · ${formatNumber(Math.round(ing.grams))} g`}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        {allergenNames.length > 0 && (
+          <p className="text-sm">
+            <span className="font-medium">Alérgenos:</span> {allergenNames.join(", ")}
+          </p>
+        )}
+        {equipment.length > 0 && (
+          <p className="text-sm text-muted-foreground">
+            Necesitas: {equipment.map((e) => e!.name_es.toLowerCase()).join(", ")}
+          </p>
+        )}
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Preparación</h2>
+        <ol className="space-y-3">
+          {steps.map((step) => (
+            <li key={step.step} className="flex gap-3">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                {step.step}
+              </span>
+              <p className="pt-0.5">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        {recipe.tips_es && (
+          <p className="rounded-lg bg-accent p-3 text-sm text-accent-foreground">
+            <span className="font-medium">Consejo:</span> {recipe.tips_es}
+          </p>
+        )}
+      </section>
+    </article>
+  );
+}

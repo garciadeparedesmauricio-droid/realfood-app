@@ -4,7 +4,8 @@
 --   1. shopping_lists / shopping_list_items: lista de la semana, sumada por
 --      ingrediente y agrupada por pasillo, más artículos añadidos a mano.
 --   2. generate_shopping_list(): crea o actualiza la lista a partir del plan,
---      sin perder lo que ya está tachado ni lo añadido a mano.
+--      sin perder lo que ya está tachado ni lo añadido a mano. Los artículos
+--      que ya no están en el plan quedan con grams null para que la app los quite.
 --   3. body_measurements: peso (y cintura) por día.
 --   4. water_logs: agua bebida por día.
 --   5. get_my_daily_log(): kcal y macros planificadas y comidas, por día.
@@ -109,16 +110,12 @@ begin
   on conflict (profile_id, week_start) do update set updated_at = now()
   returning id into v_list_id;
 
-  -- Lo que ya no está en el plan desaparece (los manuales se quedan).
-  delete from public.shopping_list_items it
-  where it.list_id = v_list_id
-    and not it.is_manual
-    and not exists (
-      select 1
-      from public.meal_plan_entries e
-      join public.recipe_ingredients ri on ri.recipe_id = e.recipe_id and not ri.is_optional
-      where e.plan_id = v_plan_id and ri.ingredient_id = it.ingredient_id
-    );
+  -- Se marcan todos los del plan como pendientes de recalcular (grams = null).
+  -- Los que sigan en el plan recuperan sus gramos abajo; los que no, quedan
+  -- con grams null y la app los quita (ver src/app/compra/actions.ts).
+  update public.shopping_list_items
+  set grams = null
+  where list_id = v_list_id and not is_manual;
 
   -- Gramos totales de cada ingrediente, escalados a las raciones que se cocinan.
   with totals as (

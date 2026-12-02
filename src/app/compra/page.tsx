@@ -76,7 +76,8 @@ export default async function ShoppingListPage({ searchParams }: PageProps) {
         .order("name_es")
     : { data: [] as Item[] };
 
-  const items = itemRows ?? [];
+  // Los del plan sin gramos son restos de un plan anterior.
+  const items = (itemRows ?? []).filter((i) => i.is_manual || i.grams != null);
   const plannedMeals = plan?.meal_plan_entries?.[0]?.count ?? 0;
   const pending = items.filter((i) => !i.is_checked).length;
   const checked = items.length - pending;

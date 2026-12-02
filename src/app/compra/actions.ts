@@ -22,7 +22,18 @@ export async function generateList(formData: FormData) {
   const week = formData.get("week");
   if (!isValidMonday(week)) return;
   const { supabase } = await requireUser();
-  await supabase.rpc("generate_shopping_list", { p_week_start: week });
+  const { data: listId } = await supabase.rpc("generate_shopping_list", {
+    p_week_start: week,
+  });
+  // Lo que ya no está en el plan queda sin gramos: se quita (los manuales se quedan).
+  if (listId) {
+    await supabase
+      .from("shopping_list_items")
+      .delete()
+      .eq("list_id", listId)
+      .eq("is_manual", false)
+      .is("grams", null);
+  }
   revalidatePath("/compra");
 }
 

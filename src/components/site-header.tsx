@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { CalendarDays, Leaf, LogIn, LogOut, Search, User } from "lucide-react";
+import {
+  CalendarDays,
+  Leaf,
+  LineChart,
+  LogIn,
+  LogOut,
+  Search,
+  ShoppingCart,
+  User,
+} from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
@@ -32,8 +41,24 @@ export async function SiteHeader() {
                 className={buttonVariants({ variant: "ghost", size: "sm" })}
               >
                 <CalendarDays aria-hidden />
-                <span className="hidden sm:inline">Mi plan</span>
-                <span className="sr-only sm:hidden">Mi plan</span>
+                <span className="hidden md:inline">Mi plan</span>
+                <span className="sr-only md:hidden">Mi plan</span>
+              </Link>
+              <Link
+                href="/compra"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                <ShoppingCart aria-hidden />
+                <span className="hidden md:inline">Compra</span>
+                <span className="sr-only md:hidden">Lista de la compra</span>
+              </Link>
+              <Link
+                href="/seguimiento"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                <LineChart aria-hidden />
+                <span className="hidden md:inline">Seguimiento</span>
+                <span className="sr-only md:hidden">Seguimiento</span>
               </Link>
               <Link
                 href="/perfil"

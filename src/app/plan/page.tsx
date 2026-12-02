@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Plus,
   RefreshCw,
+  ShoppingCart,
   Sparkles,
   Target,
   X,
@@ -246,6 +247,15 @@ export default async function PlanPage({ searchParams }: PageProps) {
               Rehacer la semana
             </Button>
           </form>
+        )}
+        {!isEmpty && (
+          <Link
+            href={`/compra?semana=${week}`}
+            className={buttonVariants({ variant: "ghost" })}
+          >
+            <ShoppingCart aria-hidden />
+            Lista de la compra
+          </Link>
         )}
         {!isEmpty && (
           <p className="ml-auto text-sm text-muted-foreground">

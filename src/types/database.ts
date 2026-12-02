@@ -108,6 +108,78 @@ export type Database = {
           { foreignKeyName: "ingredients_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ]
       }
+      shopping_lists: {
+        Row: { created_at: string; id: string; profile_id: string; updated_at: string; week_start: string }
+        Insert: { created_at?: string; id?: string; profile_id?: string; updated_at?: string; week_start: string }
+        Update: { created_at?: string; id?: string; profile_id?: string; updated_at?: string; week_start?: string }
+        Relationships: [
+          { foreignKeyName: "shopping_lists_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      shopping_list_items: {
+        Row: {
+          aisle: Database["public"]["Enums"]["supermarket_aisle"]
+          created_at: string
+          display_quantity: number | null
+          display_unit: Database["public"]["Enums"]["measure_unit"] | null
+          grams: number | null
+          id: string
+          ingredient_id: string | null
+          is_checked: boolean
+          is_manual: boolean
+          list_id: string
+          name_es: string
+          note_es: string | null
+        }
+        Insert: {
+          aisle?: Database["public"]["Enums"]["supermarket_aisle"]
+          created_at?: string
+          display_quantity?: number | null
+          display_unit?: Database["public"]["Enums"]["measure_unit"] | null
+          grams?: number | null
+          id?: string
+          ingredient_id?: string | null
+          is_checked?: boolean
+          is_manual?: boolean
+          list_id: string
+          name_es: string
+          note_es?: string | null
+        }
+        Update: {
+          aisle?: Database["public"]["Enums"]["supermarket_aisle"]
+          created_at?: string
+          display_quantity?: number | null
+          display_unit?: Database["public"]["Enums"]["measure_unit"] | null
+          grams?: number | null
+          id?: string
+          ingredient_id?: string | null
+          is_checked?: boolean
+          is_manual?: boolean
+          list_id?: string
+          name_es?: string
+          note_es?: string | null
+        }
+        Relationships: [
+          { foreignKeyName: "shopping_list_items_list_id_fkey"; columns: ["list_id"]; isOneToOne: false; referencedRelation: "shopping_lists"; referencedColumns: ["id"] },
+          { foreignKeyName: "shopping_list_items_ingredient_id_fkey"; columns: ["ingredient_id"]; isOneToOne: false; referencedRelation: "ingredients"; referencedColumns: ["id"] },
+        ]
+      }
+      body_measurements: {
+        Row: { created_at: string; id: string; measured_on: string; profile_id: string; waist_cm: number | null; weight_kg: number | null }
+        Insert: { created_at?: string; id?: string; measured_on?: string; profile_id?: string; waist_cm?: number | null; weight_kg?: number | null }
+        Update: { created_at?: string; id?: string; measured_on?: string; profile_id?: string; waist_cm?: number | null; weight_kg?: number | null }
+        Relationships: [
+          { foreignKeyName: "body_measurements_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      water_logs: {
+        Row: { log_date: string; ml: number; profile_id: string; updated_at: string }
+        Insert: { log_date?: string; ml?: number; profile_id?: string; updated_at?: string }
+        Update: { log_date?: string; ml?: number; profile_id?: string; updated_at?: string }
+        Relationships: [
+          { foreignKeyName: "water_logs_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
       meal_plans: {
         Row: { created_at: string; id: string; notes_es: string | null; profile_id: string; updated_at: string; week_start: string }
         Insert: { created_at?: string; id?: string; notes_es?: string | null; profile_id?: string; updated_at?: string; week_start: string }
@@ -428,6 +500,28 @@ export type Database = {
           fat_g: number | null
           carbs_g: number | null
           missing_fields: string[]
+        }[]
+      }
+      generate_shopping_list: {
+        Args: { p_week_start: string }
+        Returns: string
+      }
+      add_water: {
+        Args: { p_date: string; p_ml: number }
+        Returns: number
+      }
+      get_my_daily_log: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          day: string
+          meals_planned: number
+          meals_done: number
+          planned_kcal: number
+          eaten_kcal: number
+          eaten_protein: number
+          eaten_carbs: number
+          eaten_fat: number
+          water_ml: number
         }[]
       }
       generate_meal_plan: {

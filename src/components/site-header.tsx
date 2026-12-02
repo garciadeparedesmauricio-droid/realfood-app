@@ -5,6 +5,7 @@ import {
   LineChart,
   LogIn,
   LogOut,
+  ScanBarcode,
   Search,
   ShoppingCart,
   User,
@@ -33,6 +34,14 @@ export async function SiteHeader() {
           >
             <Search aria-hidden />
             <span className="sr-only sm:not-sr-only">Recetas</span>
+          </Link>
+          <Link
+            href="/escaner"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            <ScanBarcode aria-hidden />
+            <span className="hidden md:inline">Escáner</span>
+            <span className="sr-only md:hidden">Escáner de productos</span>
           </Link>
           {user && (
             <>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ScanBarcode, Search } from "lucide-react";
 
 import { RecipeCard } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
@@ -48,6 +48,19 @@ export default async function HomePage() {
         </div>
         <Button type="submit">Buscar</Button>
       </form>
+
+      <Link
+        href="/escaner"
+        className="flex items-center gap-3 rounded-xl border bg-secondary p-4 text-secondary-foreground transition hover:bg-accent"
+      >
+        <ScanBarcode className="size-8 shrink-0 text-primary" aria-hidden />
+        <span className="flex-1">
+          <span className="block font-semibold">Escanea lo que compras</span>
+          <span className="block text-sm opacity-80">
+            Apunta al código de barras y te decimos si es comida real, qué aditivos lleva y qué alternativa es mejor.
+          </span>
+        </span>
+      </Link>
 
       <div className="flex items-baseline justify-between">
         <h2 className="text-lg font-semibold">Últimas recetas</h2>

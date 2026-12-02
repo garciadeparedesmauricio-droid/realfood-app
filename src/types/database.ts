@@ -61,6 +61,7 @@ export type Database = {
           fat_100g: number
           fiber_100g: number
           id: string
+          is_mediterranean_limited: boolean
           is_vegan: boolean
           is_vegetarian: boolean
           kcal_100g: number
@@ -87,6 +88,7 @@ export type Database = {
           fat_100g?: number
           fiber_100g?: number
           id?: string
+          is_mediterranean_limited?: boolean
           is_vegan?: boolean
           is_vegetarian?: boolean
           kcal_100g?: number

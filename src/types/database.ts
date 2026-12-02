@@ -241,6 +241,24 @@ export type Database = {
           { foreignKeyName: "packaged_product_allergens_product_id_fkey"; columns: ["product_id"]; isOneToOne: false; referencedRelation: "packaged_products"; referencedColumns: ["id"] },
         ]
       }
+      food_additives: {
+        Row: {
+          code: string
+          name_es: string
+          risk: Database["public"]["Enums"]["additive_risk"]
+          note_es: string | null
+          updated_at: string
+        }
+        Insert: {
+          code: string
+          name_es: string
+          risk?: Database["public"]["Enums"]["additive_risk"]
+          note_es?: string | null
+          updated_at?: string
+        }
+        Update: Partial<Database["public"]["Tables"]["food_additives"]["Insert"]>
+        Relationships: []
+      }
       packaged_products: {
         Row: {
           aisle: Database["public"]["Enums"]["supermarket_aisle"]
@@ -265,10 +283,24 @@ export type Database = {
           source: string
           sugar_100g: number | null
           updated_at: string
+          quantity: string | null
+          nutriscore_grade: string | null
+          nova_group: number | null
+          additive_codes: string[]
+          categories_tags: string[]
+          realfood_score: number | null
+          off_fetched_at: string | null
         }
         Insert: {
           aisle?: Database["public"]["Enums"]["supermarket_aisle"]
           barcode: string
+          quantity?: string | null
+          nutriscore_grade?: string | null
+          nova_group?: number | null
+          additive_codes?: string[]
+          categories_tags?: string[]
+          realfood_score?: number | null
+          off_fetched_at?: string | null
           brand?: string | null
           carbs_100g?: number | null
           classification_reason_es?: string | null
@@ -523,6 +555,32 @@ export type Database = {
       }
     }
     Functions: {
+      record_product_scan: {
+        Args: {
+          p_barcode: string
+          p_name_es: string
+          p_brand: string | null
+          p_image_url: string | null
+          p_quantity: string | null
+          p_ingredients_text: string | null
+          p_processing_level: Database["public"]["Enums"]["processing_level"] | null
+          p_reason_es: string | null
+          p_nutriscore_grade: string | null
+          p_nova_group: number | null
+          p_additive_codes: string[]
+          p_categories_tags: string[]
+          p_realfood_score: number | null
+          p_kcal_100g: number | null
+          p_protein_100g: number | null
+          p_fat_100g: number | null
+          p_sat_fat_100g: number | null
+          p_carbs_100g: number | null
+          p_sugar_100g: number | null
+          p_fiber_100g: number | null
+          p_salt_100g: number | null
+        }
+        Returns: string
+      }
       calculate_nutrition_targets: {
         Args: {
           p_sex: Database["public"]["Enums"]["biological_sex"] | null
@@ -654,6 +712,7 @@ export type Database = {
       }
     }
     Enums: {
+      additive_risk: "none" | "low" | "moderate" | "high"
       activity_level: "sedentary" | "light" | "moderate" | "active" | "very_active"
       biological_sex: "male" | "female"
       meal_type: "breakfast" | "lunch" | "snack" | "dinner"

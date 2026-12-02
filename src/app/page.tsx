@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, ChevronRight, Search } from "lucide-react";
+import { Camera, ChevronRight, ScanBarcode, Search } from "lucide-react";
 
 import { RecipeCard } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
@@ -60,6 +60,22 @@ export default async function HomePage() {
           <span className="block font-medium">¿No sabes qué cocinar?</span>
           <span className="block text-sm text-muted-foreground">
             Haz 3 fotos de tu nevera y te proponemos una receta con lo que tienes.
+          </span>
+        </span>
+        <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+      </Link>
+
+      <Link
+        href="/escaner"
+        className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:bg-primary/10"
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <ScanBarcode className="size-5" aria-hidden />
+        </span>
+        <span className="flex-1">
+          <span className="block font-medium">Escanea lo que compras</span>
+          <span className="block text-sm text-muted-foreground">
+            Apunta al código de barras y te decimos si es comida real, qué aditivos lleva y qué alternativa es mejor.
           </span>
         </span>
         <ChevronRight className="size-4 text-muted-foreground" aria-hidden />

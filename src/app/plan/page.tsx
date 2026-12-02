@@ -74,19 +74,33 @@ export default async function PlanPage({ searchParams }: PageProps) {
 
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: targetsRows }, { data: plan }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("meals_per_day, default_servings")
-        .maybeSingle(),
-      supabase.rpc("get_my_nutrition_targets"),
-      supabase
-        .from("meal_plans")
-        .select("id")
-        .eq("week_start", week)
-        .maybeSingle(),
-    ]);
+  const [
+    { data: profile },
+    { data: targetsRows },
+    { data: plan },
+    { data: myDiets },
+    { data: myAllergens },
+  ] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("meals_per_day, default_servings")
+      .maybeSingle(),
+    supabase.rpc("get_my_nutrition_targets"),
+    supabase
+      .from("meal_plans")
+      .select("id")
+      .eq("week_start", week)
+      .maybeSingle(),
+    supabase.from("profile_diets").select("diets(name_es)"),
+    supabase.from("profile_allergens").select("allergens(name_es)"),
+  ]);
+
+  const preferences = [
+    ...(myDiets ?? []).map((d) => d.diets?.name_es.toLowerCase()),
+    ...(myAllergens ?? []).map((a) =>
+      a.allergens ? `sin ${a.allergens.name_es.toLowerCase()}` : undefined,
+    ),
+  ].filter(Boolean);
 
   const targets = targetsRows?.[0] ?? null;
   const targetKcal = targets?.target_kcal ?? null;
@@ -120,6 +134,19 @@ export default async function PlanPage({ searchParams }: PageProps) {
       )
     : 0;
   const isEmpty = entryList.length === 0;
+  const emptySlots = plan
+    ? DAY_NAMES.reduce(
+        (sum, _, i) =>
+          sum +
+          meals.filter(
+            (m) =>
+              !entryList.some(
+                (e) => e.day_of_week === i + 1 && e.meal_type === m,
+              ),
+          ).length,
+        0,
+      )
+    : 0;
 
   return (
     <div className="space-y-6">
@@ -228,7 +255,40 @@ export default async function PlanPage({ searchParams }: PageProps) {
         )}
       </section>
 
-      {isEmpty && (
+      {plan && emptySlots > 0 && (
+        <div
+          role="status"
+          className="rounded-lg border border-acceptable bg-acceptable/40 p-4 text-sm"
+        >
+          <p className="font-medium">
+            {isEmpty
+              ? "No hemos encontrado recetas para tu plan."
+              : `Quedan ${emptySlots} ${emptySlots === 1 ? "hueco" : "huecos"} sin receta.`}
+          </p>
+          <p className="mt-1">
+            El plan automático solo usa recetas del momento del día que cumplen
+            todas tus preferencias
+            {preferences.length > 0 && <> ({preferences.join(", ")})</>}. Si
+            faltan opciones, quita alguna en{" "}
+            <Link
+              href="/perfil"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              tu perfil
+            </Link>{" "}
+            o añade recetas a mano desde el{" "}
+            <Link
+              href="/recetas"
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
+              buscador
+            </Link>
+            .
+          </p>
+        </div>
+      )}
+
+      {isEmpty && !plan && (
         <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
           Esta semana está vacía. Crea un plan automático con recetas que
           encajan con tu perfil, o añade recetas desde su ficha con el botón

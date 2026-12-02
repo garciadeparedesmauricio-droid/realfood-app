@@ -234,19 +234,28 @@ export type Database = {
         Row: { allergen_code: string; profile_id: string }
         Insert: { allergen_code: string; profile_id: string }
         Update: { allergen_code?: string; profile_id?: string }
-        Relationships: []
+        Relationships: [
+          { foreignKeyName: "profile_allergens_allergen_code_fkey"; columns: ["allergen_code"]; isOneToOne: false; referencedRelation: "allergens"; referencedColumns: ["code"] },
+          { foreignKeyName: "profile_allergens_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
       }
       profile_diets: {
         Row: { diet_code: string; profile_id: string }
         Insert: { diet_code: string; profile_id: string }
         Update: { diet_code?: string; profile_id?: string }
-        Relationships: []
+        Relationships: [
+          { foreignKeyName: "profile_diets_diet_code_fkey"; columns: ["diet_code"]; isOneToOne: false; referencedRelation: "diets"; referencedColumns: ["code"] },
+          { foreignKeyName: "profile_diets_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
       }
       profile_equipment: {
         Row: { equipment_code: string; profile_id: string }
         Insert: { equipment_code: string; profile_id: string }
         Update: { equipment_code?: string; profile_id?: string }
-        Relationships: []
+        Relationships: [
+          { foreignKeyName: "profile_equipment_equipment_code_fkey"; columns: ["equipment_code"]; isOneToOne: false; referencedRelation: "kitchen_equipment"; referencedColumns: ["code"] },
+          { foreignKeyName: "profile_equipment_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
       }
       profiles: {
         Row: {

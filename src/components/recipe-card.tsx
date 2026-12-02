@@ -25,6 +25,8 @@ export type RecipeCardData = Pick<
 
 export function recipeImageUrl(imagePath: string | null) {
   if (!imagePath) return null;
+  // Las fotos del catálogo pueden ser una URL completa; las subidas, una ruta del bucket.
+  if (/^https?:\/\//.test(imagePath)) return imagePath;
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/recipe-images/${imagePath}`;
 }
 

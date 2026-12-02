@@ -1,0 +1,476 @@
+[
+{
+"slug": "bizcocho-de-yogur-y-limon",
+"title": "Bizcocho de yogur y limón",
+"desc": "El bizcocho de yogur de siempre, endulzado con dátiles.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-pera-y-jengibre",
+"title": "Bizcocho de pera y jengibre",
+"desc": "Jugoso, especiado y con trozos de pera.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-frambuesa-y-almendra",
+"title": "Bizcocho de frambuesa y almendra",
+"desc": "Esponjoso, con frambuesas que se funden al hornear.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-boniato-y-canela",
+"title": "Bizcocho de boniato y canela",
+"desc": "El boniato asado lo hace dulce y muy tierno.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-higos-y-nueces",
+"title": "Bizcocho de higos y nueces",
+"desc": "Bizcocho otoñal con higos frescos y nueces.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-chocolate-negro-y-avellanas",
+"title": "Bizcocho de chocolate negro y avellanas",
+"desc": "Para los muy chocolateros, con chocolate 85 %.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-coco-y-pina",
+"title": "Bizcocho de coco y piña",
+"desc": "Tropical y jugoso, con trozos de piña natural.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-ciruelas-y-canela",
+"title": "Bizcocho de ciruelas y canela",
+"desc": "Con ciruelas frescas que quedan melosas al hornear.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-manzana-y-pasas",
+"title": "Bizcocho de manzana y pasas",
+"desc": "Como el de la abuela, sin azúcar: lo endulzan la manzana y las pasas.",
+"family": "dessert"
+},
+{
+"slug": "bizcocho-de-mandarina-entera",
+"title": "Bizcocho de mandarina entera",
+"desc": "Se tritura la mandarina con piel: aroma intenso y miga húmeda.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-vainilla",
+"title": "Natillas de vainilla",
+"desc": "Natillas caseras espesadas solo con huevo.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-cacao",
+"title": "Natillas de cacao",
+"desc": "Natillas de chocolate con cacao puro.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-canela-y-limon",
+"title": "Natillas de canela y limón",
+"desc": "Con el aroma de la crema catalana, sin azúcar quemado.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-platano",
+"title": "Natillas de plátano",
+"desc": "Muy suaves, el plátano maduro aporta todo el dulzor.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-calabaza-y-especias",
+"title": "Natillas de calabaza y especias",
+"desc": "Natillas otoñales con calabaza asada.",
+"family": "dessert"
+},
+{
+"slug": "natillas-de-coco",
+"title": "Natillas de coco",
+"desc": "Con leche de coco, cremosas y exóticas.",
+"family": "dessert"
+},
+{
+"slug": "flan-de-huevo",
+"title": "Flan de huevo",
+"desc": "El flan de toda la vida, cuajado al baño maría y sin caramelo.",
+"family": "dessert"
+},
+{
+"slug": "flan-de-coco",
+"title": "Flan de coco",
+"desc": "Con leche de coco y coco rallado.",
+"family": "dessert"
+},
+{
+"slug": "flan-de-cafe",
+"title": "Flan de café",
+"desc": "Para los cafeteros: suave, con un toque de canela.",
+"family": "dessert"
+},
+{
+"slug": "flan-de-calabaza",
+"title": "Flan de calabaza",
+"desc": "Cremoso y especiado, con calabaza asada.",
+"family": "dessert"
+},
+{
+"slug": "flan-de-queso",
+"title": "Flan de queso",
+"desc": "Entre un flan y una tarta de queso.",
+"family": "dessert"
+},
+{
+"slug": "arroz-con-leche-sin-azucar",
+"title": "Arroz con leche sin azúcar",
+"desc": "Cremoso, con canela y limón, endulzado con dátiles.",
+"family": "dessert"
+},
+{
+"slug": "arroz-con-leche-de-coco-y-mango",
+"title": "Arroz con leche de coco y mango",
+"desc": "Versión tropical del arroz con leche.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-chocolate-y-aguacate",
+"title": "Mousse de chocolate y aguacate",
+"desc": "Cremosa como la clásica, pero con aguacate.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-yogur-griego-y-fresas",
+"title": "Mousse de yogur griego y fresas",
+"desc": "Ligera y muy fresca.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-mango",
+"title": "Mousse de mango",
+"desc": "Tropical, con yogur griego y mango maduro.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-queso-batido-y-frambuesa",
+"title": "Mousse de queso batido y frambuesa",
+"desc": "Alta en proteína y con mucho sabor.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-limon",
+"title": "Mousse de limón",
+"desc": "Ácida y suave, sin nata ni azúcar.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-cacao-y-platano",
+"title": "Mousse de cacao y plátano",
+"desc": "La más rápida: plátano, cacao y queso batido.",
+"family": "dessert"
+},
+{
+"slug": "mousse-de-cafe",
+"title": "Mousse de café",
+"desc": "Suave, con café de verdad y un toque de cacao.",
+"family": "dessert"
+},
+{
+"slug": "crema-de-ricotta-con-naranja-y-pistachos",
+"title": "Crema de ricotta con naranja y pistachos",
+"desc": "Postre italiano exprés, sin horno.",
+"family": "dessert"
+},
+{
+"slug": "tiramisu-saludable",
+"title": "Tiramisú saludable",
+"desc": "Capas de bizcocho de avena, café y crema de queso batido.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-al-horno",
+"title": "Tarta de queso al horno",
+"desc": "Cremosa por dentro y dorada por fuera.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-y-frambuesas",
+"title": "Tarta de queso y frambuesas",
+"desc": "Con frambuesas por dentro y por encima.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-y-arandanos",
+"title": "Tarta de queso y arándanos",
+"desc": "Con arándanos frescos que explotan al hornear.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-al-limon",
+"title": "Tarta de queso al limón",
+"desc": "Fresca y aromática, con ralladura de limón.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-y-calabaza",
+"title": "Tarta de queso y calabaza",
+"desc": "Ideal en otoño, con canela y calabaza asada.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-y-chocolate",
+"title": "Tarta de queso y chocolate",
+"desc": "Mitad tarta de queso, mitad bombón.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-ricotta-y-naranja",
+"title": "Tarta de ricotta y naranja",
+"desc": "Inspirada en la pastiera italiana.",
+"family": "dessert"
+},
+{
+"slug": "tarta-de-queso-sin-horno-con-fresas",
+"title": "Tarta de queso sin horno con fresas",
+"desc": "Se cuaja con agar agar en la nevera, sin encender el horno.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-avena-platano-y-chocolate",
+"title": "Galletas de avena, plátano y chocolate",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-avena-y-pasas",
+"title": "Galletas de avena y pasas",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-almendra-y-naranja",
+"title": "Galletas de almendra y naranja",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-crema-de-cacahuete",
+"title": "Galletas de crema de cacahuete",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-coco-y-avena",
+"title": "Galletas de coco y avena",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-avena-y-manzana",
+"title": "Galletas de avena y manzana",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-jengibre-y-especias",
+"title": "Galletas de jengibre y especias",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-tahini-y-sesamo",
+"title": "Galletas de tahini y sésamo",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-cacao-y-avellana",
+"title": "Galletas de cacao y avellana",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "galletas-de-avena-y-arandanos",
+"title": "Galletas de avena y arándanos",
+"desc": "Galletas crujientes por fuera y tiernas por dentro, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "trufas-de-datiles-y-cacao",
+"title": "Trufas de dátiles y cacao",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "trufas-de-aguacate-y-chocolate",
+"title": "Trufas de aguacate y chocolate",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "trufas-de-coco-y-almendra",
+"title": "Trufas de coco y almendra",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "trufas-de-boniato-y-cacao",
+"title": "Trufas de boniato y cacao",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "trufas-de-avellana-y-chocolate",
+"title": "Trufas de avellana y chocolate",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "bolitas-de-tahini-y-sesamo",
+"title": "Bolitas de tahini y sésamo",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "bolitas-de-zanahoria-y-nueces",
+"title": "Bolitas de zanahoria y nueces",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "bolitas-de-limon-y-coco",
+"title": "Bolitas de limón y coco",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "bombones-de-chocolate-negro-y-frutos-secos",
+"title": "Bombones de chocolate negro y frutos secos",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "bolitas-de-pistacho-y-datiles",
+"title": "Bolitas de pistacho y dátiles",
+"desc": "Un capricho dulce de comida real, sin azúcar añadido.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-manzana",
+"title": "Crumble de manzana",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-pera-y-jengibre",
+"title": "Crumble de pera y jengibre",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-frutos-rojos",
+"title": "Crumble de frutos rojos",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-melocoton",
+"title": "Crumble de melocotón",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-ciruelas",
+"title": "Crumble de ciruelas",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "crumble-de-manzana-y-arandanos",
+"title": "Crumble de manzana y arándanos",
+"desc": "Fruta asada con una capa crujiente de avena y almendra.",
+"family": "dessert"
+},
+{
+"slug": "peras-al-horno-con-canela-y-nueces",
+"title": "Peras al horno con canela y nueces",
+"desc": "Peras asadas que quedan melosas, con nueces por encima.",
+"family": "dessert"
+},
+{
+"slug": "peras-en-almibar-de-naranja",
+"title": "Peras en almíbar de naranja",
+"desc": "Peras pochadas en zumo de naranja con canela y jengibre.",
+"family": "dessert"
+},
+{
+"slug": "higos-asados-con-yogur-y-nueces",
+"title": "Higos asados con yogur y nueces",
+"desc": "Higos calientes y yogur frío: contraste perfecto.",
+"family": "dessert"
+},
+{
+"slug": "platano-asado-con-cacao-y-avellanas",
+"title": "Plátano asado con cacao y avellanas",
+"desc": "Postre caliente listo en 15 minutos.",
+"family": "dessert"
+},
+{
+"slug": "melocotones-asados-con-ricotta",
+"title": "Melocotones asados con ricotta",
+"desc": "Melocotón caramelizado en su jugo con ricotta y pistacho.",
+"family": "dessert"
+},
+{
+"slug": "manzanas-asadas-rellenas-de-nueces-y-pasas",
+"title": "Manzanas asadas rellenas de nueces y pasas",
+"desc": "Un clásico de otoño, relleno de frutos secos.",
+"family": "dessert"
+},
+{
+"slug": "compota-de-frutos-rojos",
+"title": "Compota de frutos rojos",
+"desc": "Para yogures, tortitas o tal cual.",
+"family": "dessert"
+},
+{
+"slug": "brownie-de-boniato-y-cacao",
+"title": "Brownie de boniato y cacao",
+"desc": "Denso, húmedo y muy chocolateado, sin harina refinada.",
+"family": "dessert"
+},
+{
+"slug": "brownie-de-datiles-y-nueces",
+"title": "Brownie de dátiles y nueces",
+"desc": "Brownie rápido con harina de almendra y chocolate 85 %.",
+"family": "dessert"
+},
+{
+"slug": "crepes-integrales-con-fresas-y-yogur",
+"title": "Crepes integrales con fresas y yogur",
+"desc": "Crepes finos de harina integral, rellenos de fruta.",
+"family": "dessert"
+},
+{
+"slug": "panna-cotta-de-yogur-y-frutos-rojos",
+"title": "Panna cotta de yogur y frutos rojos",
+"desc": "Cuajada con agar agar y cubierta de compota.",
+"family": "dessert"
+},
+{
+"slug": "panna-cotta-de-coco-y-mango",
+"title": "Panna cotta de coco y mango",
+"desc": "Tropical y muy suave, sin nata.",
+"family": "dessert"
+},
+{
+"slug": "gelatina-de-naranja-natural",
+"title": "Gelatina de naranja natural",
+"desc": "Hecha con zumo de naranja recién exprimido y agar agar.",
+"family": "dessert"
+}
+]

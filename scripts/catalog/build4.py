@@ -15,8 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
 
 
-def main():
-    rows = all_icecreams()
+def write(rows, name, header):
+    """Escribe out/<name>.sql y out/manifest_<name>.json para una lista de recetas."""
     seen = set()
     rrows, irows, erows, manifest = [], [], [], []
     for r in rows:
@@ -30,7 +30,7 @@ def main():
         for e in sorted(set(r['eq'])):
             erows.append(f"  ({q(s)}, {q(e)})")
         manifest.append({'slug': s, 'title': r['title'], 'desc': r['desc'], 'family': r['family']})
-    out = [f'-- Catálogo 4: {len(rows)} helados, polos y sorbetes sin azúcar añadido (idempotente).',
+    out = [f'-- {header}: {len(rows)} recetas (idempotente).',
            'insert into public.recipes\n  (title, slug, description, steps, tips_es, prep_minutes, cook_minutes, servings, difficulty, meal_types, status, is_public)\nvalues\n' + ',\n'.join(rrows) + '\non conflict (slug) do nothing;\n',
            '''insert into public.recipe_ingredients (recipe_id, ingredient_id, position, quantity, unit, preparation_es, is_optional)
 select r.id, i.id, v.pos, v.qty, v.unit::public.measure_unit, v.prep, v.optional
@@ -45,10 +45,14 @@ where not exists (
 );
 ''',
            'insert into public.recipe_equipment (recipe_id, equipment_code)\nselect r.id, v.code\nfrom (values\n' + ',\n'.join(erows) + '\n) as v(slug, code)\njoin public.recipes r on r.slug = v.slug\non conflict do nothing;\n']
+    return out, manifest
+
+
+def main():
+    out, manifest = write(all_icecreams(), 'catalog_4_icecream', 'Catálogo 4, helados, polos y sorbetes sin azúcar añadido')
     open(os.path.join(OUT, 'catalog_4_icecream.sql'), 'w').write('\n'.join(out))
     json.dump(manifest, open(os.path.join(OUT, 'manifest_4.json'), 'w'), ensure_ascii=False, indent=0)
-    print(len(rows), 'recetas')
-    print(sorted({i[0] for r in rows for i in r['ings']}))
+    print(len(manifest), 'recetas')
 
 
 if __name__ == '__main__':

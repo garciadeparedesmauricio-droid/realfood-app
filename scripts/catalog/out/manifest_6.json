@@ -1,0 +1,140 @@
+[
+{
+"slug": "gulas-al-ajillo",
+"title": "Gulas al ajillo",
+"desc": "El clásico de bar en casa, listo en 5 minutos.",
+"family": "gulas"
+},
+{
+"slug": "gulas-al-ajillo-con-gambas",
+"title": "Gulas al ajillo con gambas",
+"desc": "Gulas y gambas en cazuela con ajo y guindilla.",
+"family": "gulas"
+},
+{
+"slug": "gulas-al-ajillo-con-setas",
+"title": "Gulas al ajillo con setas",
+"desc": "Setas salteadas y gulas al ajillo: sabor a monte y mar.",
+"family": "gulas"
+},
+{
+"slug": "revuelto-de-gulas-y-esparragos-verdes",
+"title": "Revuelto de gulas y espárragos verdes",
+"desc": "Revuelto jugoso, perfecto para una cena rápida.",
+"family": "gulas"
+},
+{
+"slug": "revuelto-de-gulas-y-setas",
+"title": "Revuelto de gulas y setas",
+"desc": "Revuelto jugoso, perfecto para una cena rápida.",
+"family": "gulas"
+},
+{
+"slug": "revuelto-de-gulas-y-gambas",
+"title": "Revuelto de gulas y gambas",
+"desc": "Revuelto jugoso, perfecto para una cena rápida.",
+"family": "gulas"
+},
+{
+"slug": "revuelto-de-gulas-y-calabacin",
+"title": "Revuelto de gulas y calabacín",
+"desc": "Revuelto jugoso, perfecto para una cena rápida.",
+"family": "gulas"
+},
+{
+"slug": "huevos-rotos-con-gulas",
+"title": "Huevos rotos con gulas",
+"desc": "Patatas al horno, huevo frito y gulas al ajillo por encima.",
+"family": "gulas"
+},
+{
+"slug": "tortilla-de-gulas",
+"title": "Tortilla de gulas",
+"desc": "Tortilla esponjosa con gulas al ajillo dentro.",
+"family": "gulas"
+},
+{
+"slug": "patatas-a-lo-pobre-con-gulas",
+"title": "Patatas a lo pobre con gulas",
+"desc": "Patatas pochadas con pimiento y cebolla y gulas salteadas.",
+"family": "gulas"
+},
+{
+"slug": "ensalada-templada-de-gulas-y-gambas",
+"title": "Ensalada templada de gulas y gambas",
+"desc": "Ensalada templada: base fresca y gulas al ajillo recién hechas por encima.",
+"family": "gulas"
+},
+{
+"slug": "ensalada-de-gulas-aguacate-y-tomate",
+"title": "Ensalada de gulas, aguacate y tomate",
+"desc": "Ensalada templada: base fresca y gulas al ajillo recién hechas por encima.",
+"family": "gulas"
+},
+{
+"slug": "ensalada-de-rucula-con-gulas-y-langostinos",
+"title": "Ensalada de rúcula con gulas y langostinos",
+"desc": "Ensalada templada: base fresca y gulas al ajillo recién hechas por encima.",
+"family": "gulas"
+},
+{
+"slug": "ensalada-de-canonigos-con-gulas-y-pimientos-asados",
+"title": "Ensalada de canónigos con gulas y pimientos asados",
+"desc": "Ensalada templada: base fresca y gulas al ajillo recién hechas por encima.",
+"family": "gulas"
+},
+{
+"slug": "espaguetis-integrales-con-gulas-al-ajillo",
+"title": "Espaguetis integrales con gulas al ajillo",
+"desc": "Pasta integral salteada con gulas, ajo y guindilla.",
+"family": "gulas"
+},
+{
+"slug": "pasta-integral-con-gulas-gambas-y-tomate-cherry",
+"title": "Pasta integral con gulas, gambas y tomate cherry",
+"desc": "Pasta marinera rápida con tomate cherry salteado.",
+"family": "gulas"
+},
+{
+"slug": "arroz-meloso-con-gulas-y-calamar",
+"title": "Arroz meloso con gulas y calamar",
+"desc": "Arroz caldoso de sartén con calamar y gulas al final.",
+"family": "gulas"
+},
+{
+"slug": "fideos-de-arroz-salteados-con-gulas-y-edamame",
+"title": "Fideos de arroz salteados con gulas y edamame",
+"desc": "Salteado rápido estilo wok con soja.",
+"family": "gulas"
+},
+{
+"slug": "tostas-de-gulas-al-ajillo",
+"title": "Tostas de gulas al ajillo",
+"desc": "Pan integral tostado con tomate y gulas al ajillo.",
+"family": "gulas"
+},
+{
+"slug": "tosta-de-gulas-aguacate-y-huevo",
+"title": "Tosta de gulas, aguacate y huevo",
+"desc": "Tosta completa con aguacate, huevo a la plancha y gulas.",
+"family": "gulas"
+},
+{
+"slug": "calabacin-salteado-con-gulas",
+"title": "Calabacín salteado con gulas",
+"desc": "Cena ligera: calabacín en dados con gulas al ajillo.",
+"family": "gulas"
+},
+{
+"slug": "alcachofas-salteadas-con-gulas",
+"title": "Alcachofas salteadas con gulas",
+"desc": "Corazones de alcachofa dorados con gulas al ajillo.",
+"family": "gulas"
+},
+{
+"slug": "champinones-al-ajillo-con-gulas",
+"title": "Champiñones al ajillo con gulas",
+"desc": "Champiñones laminados salteados con ajo, gulas y perejil.",
+"family": "gulas"
+}
+]

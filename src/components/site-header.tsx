@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf, LogIn, LogOut } from "lucide-react";
+import { Leaf, LogIn, LogOut, Search } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
@@ -17,19 +17,31 @@ export async function SiteHeader() {
           <Leaf className="size-5 text-primary" aria-hidden />
           Realfood
         </Link>
-        {user ? (
-          <form action="/auth/signout" method="post">
-            <Button variant="ghost" size="sm" type="submit">
-              <LogOut aria-hidden />
-              Salir
-            </Button>
-          </form>
-        ) : (
-          <Link href="/login" className={buttonVariants({ variant: "outline", size: "sm" })}>
-            <LogIn aria-hidden />
-            Entrar
+        <nav className="flex items-center gap-1">
+          <Link
+            href="/recetas"
+            className={buttonVariants({ variant: "ghost", size: "sm" })}
+          >
+            <Search aria-hidden />
+            Recetas
           </Link>
-        )}
+          {user ? (
+            <form action="/auth/signout" method="post">
+              <Button variant="ghost" size="sm" type="submit">
+                <LogOut aria-hidden />
+                Salir
+              </Button>
+            </form>
+          ) : (
+            <Link
+              href="/login"
+              className={buttonVariants({ variant: "outline", size: "sm" })}
+            >
+              <LogIn aria-hidden />
+              Entrar
+            </Link>
+          )}
+        </nav>
       </div>
     </header>
   );

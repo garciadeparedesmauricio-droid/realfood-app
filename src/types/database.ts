@@ -364,6 +364,47 @@ export type Database = {
           unit: Database["public"]["Enums"]["measure_unit"]
         }[]
       }
+      search_recipes: {
+        Args: {
+          p_query?: string | null
+          p_meal_type?: Database["public"]["Enums"]["meal_type"] | null
+          p_max_minutes?: number | null
+          p_max_kcal?: number | null
+          p_min_protein?: number | null
+          p_max_cost?: number | null
+          p_processing_levels?: Database["public"]["Enums"]["processing_level"][] | null
+          p_diets?: string[] | null
+          p_exclude_allergens?: string[] | null
+          p_equipment?: string[] | null
+          p_only_favorites?: boolean
+          p_apply_profile?: boolean
+          p_sort?: string
+          p_limit?: number
+          p_offset?: number
+        }
+        Returns: {
+          id: string
+          slug: string
+          title: string
+          description: string | null
+          image_path: string | null
+          total_minutes: number
+          servings: number
+          difficulty: Database["public"]["Enums"]["recipe_difficulty"]
+          meal_types: Database["public"]["Enums"]["meal_type"][]
+          kcal_per_serving: number
+          protein_per_serving: number
+          carbs_per_serving: number
+          fat_per_serving: number
+          cost_per_serving: number | null
+          processing_level: Database["public"]["Enums"]["processing_level"]
+          is_vegan: boolean
+          is_vegetarian: boolean
+          published_at: string | null
+          rank: number
+          total_count: number
+        }[]
+      }
     }
     Enums: {
       activity_level: "sedentary" | "light" | "moderate" | "active" | "very_active"

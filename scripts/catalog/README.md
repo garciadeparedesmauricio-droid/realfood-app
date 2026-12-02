@@ -1,0 +1,19 @@
+# Generador del catálogo de recetas
+
+Scripts en Python que generan el SQL del catálogo oficial de recetas.
+
+- `ingredients.py`, `recipes.py`, `build.py`: lote 2 (41 recetas escritas a mano).
+- `ingredients3.py`: ingredientes nuevos del lote 3.
+- `kit.py`, `pools.py`: utilidades y componentes (pescados, carnes, verduras, sabores...).
+- `fam_main.py`, `fam_more.py`, `fam_breakfast.py`: familias de platos. Cada familia combina componentes
+  con pasos, tiempos y cantidades por ración.
+- `build3.py`: elige un número fijo de recetas por familia (semilla fija, así que siempre sale lo mismo)
+  y escribe `out/catalog_3_ingredients.sql`, `out/catalog_3_NN.sql` (250 recetas por fichero) y
+  `out/manifest.json` (para generar las fotos).
+
+Los valores nutricionales de cada receta los calcula la base de datos a partir de los ingredientes.
+
+## Cargar en Supabase
+
+Los ficheros `out/*.sql` son grandes, así que la migración `20261202000900_recipe_catalog_3.sql` los
+descarga de GitHub (fijados a un commit) con la extensión `http` y los ejecuta. Son idempotentes.

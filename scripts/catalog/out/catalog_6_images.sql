@@ -1,0 +1,26 @@
+-- Fotos del lote 6 (gulas)
+update public.recipes r set image_path=v.url from (values
+  ('gulas-al-ajillo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185620_286671d2-7251-4b84-a383-cd5e8bf513d2.jpeg'),
+  ('gulas-al-ajillo-con-gambas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185619_8d9dfaeb-fafd-439a-8cb8-845e64619462.jpeg'),
+  ('gulas-al-ajillo-con-setas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185619_6b72b665-503d-44ee-a5ec-7c4630757d76.jpeg'),
+  ('revuelto-de-gulas-y-esparragos-verdes','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185618_4b691605-288b-42f0-8eb5-53204dde3df8.jpeg'),
+  ('revuelto-de-gulas-y-setas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185620_fc22876e-1ecd-436c-9f6b-49e202b2e2c8.jpeg'),
+  ('revuelto-de-gulas-y-gambas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185620_83b20fec-e2c8-488c-a4f2-168e88d6712d.jpeg'),
+  ('revuelto-de-gulas-y-calabacin','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185619_8bf9c78b-0f31-4512-b0ed-b5342ee6f6c7.jpeg'),
+  ('huevos-rotos-con-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185618_e369bc3e-2a54-4533-a787-5425ae43ace6.jpeg'),
+  ('tortilla-de-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185654_de091129-0508-4b91-858e-2b69f58e6d2f.jpeg'),
+  ('patatas-a-lo-pobre-con-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185653_3aec9461-beac-4bcb-9fb1-c9d0bbd56c27.jpeg'),
+  ('ensalada-templada-de-gulas-y-gambas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185652_50a2e809-2982-4bdc-bed4-1c76370f1b3d.jpeg'),
+  ('ensalada-de-gulas-aguacate-y-tomate','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185653_2161b84c-feb2-4c90-b416-0c186e1b9254.jpeg'),
+  ('ensalada-de-rucula-con-gulas-y-langostinos','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185655_00a468ac-9cd4-4410-9f09-dbbafd39be95.jpeg'),
+  ('ensalada-de-canonigos-con-gulas-y-pimientos-asados','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185654_e4a925e6-b140-453f-89bd-61c8efeca2b5.jpeg'),
+  ('espaguetis-integrales-con-gulas-al-ajillo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185653_5f4b72a1-0b04-498e-8929-3a8c147e945d.jpeg'),
+  ('pasta-integral-con-gulas-gambas-y-tomate-cherry','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185652_9da08ddf-c004-4b6d-bf75-37a2fe29627d.jpeg'),
+  ('arroz-meloso-con-gulas-y-calamar','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185727_3a4eaad1-90c7-4e8b-9a66-b3e81a5aa2bb.jpeg'),
+  ('fideos-de-arroz-salteados-con-gulas-y-edamame','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185729_1cd47f73-5929-4a72-beb5-6f645cbba9d2.jpeg'),
+  ('tostas-de-gulas-al-ajillo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185729_3db875a8-e533-4705-88f6-554398e8d9e6.jpeg'),
+  ('tosta-de-gulas-aguacate-y-huevo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185728_33ae48e1-eb4c-4183-a1d2-e829f8f20929.jpeg'),
+  ('calabacin-salteado-con-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185726_19b0ca30-5518-408a-8cc8-07e4a785b4cf.jpeg'),
+  ('alcachofas-salteadas-con-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185730_0a45dbde-b18f-4cfb-8daa-59e5fc511d86.jpeg'),
+  ('champinones-al-ajillo-con-gulas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261202_185730_4409745e-7da6-4b91-8397-01bf16e2f24e.jpeg')
+) v(slug,url) where r.slug=v.slug and r.image_path is null;

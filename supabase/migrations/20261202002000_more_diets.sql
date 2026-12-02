@@ -15,7 +15,7 @@
 -- La lógica de todas las dietas vive ahora en una sola función,
 -- recipe_meets_diet(), que usan el buscador, el plan automático (vía
 -- search_recipes) y la ficha de la receta (vía diet_codes).
--- Sin DROP ni DELETE: solo altas y create or replace.
+-- Solo altas y create or replace: no borra nada.
 -- =============================================================================
 
 -- 1. Descripción corta de cada dieta (se muestra en la interfaz).
@@ -43,7 +43,8 @@ on conflict (code) do update
       description_es = excluded.description_es;
 
 -- 2. Ingredientes que no encajan en la dieta paleo y que no se detectan por
---    alérgenos (cereales sin gluten, legumbres, maíz...). Lácteos, gluten,
+--    alérgenos (cereales sin gluten, legumbres, maíz...). La harina de
+--    almendra sí es paleo. Lácteos, gluten,
 --    soja y cacahuete se excluyen por sus alérgenos, y los ultraprocesados por
 --    su nivel de procesado, así que también valen para ingredientes privados.
 alter table public.ingredients
@@ -67,7 +68,11 @@ where created_by is null
     or slug like 'pan-%'
     or slug like 'pasta-%integral%'
     or slug like 'tortillas-%'
-    or slug like 'harina-%'
+    or slug in ('harina-de-garbanzo', 'harina-integral-de-trigo')
+    or slug like 'harina-de-trigo%'
+    or slug like 'harina-de-avena%'
+    or slug like 'harina-de-arroz%'
+    or slug like 'harina-de-maiz%'
     or slug like 'guisantes%'
     or slug like 'edamame%'
     or slug like 'maiz-%'

@@ -1,0 +1,320 @@
+[
+{
+"slug": "nice-cream-de-platano-y-cacao",
+"title": "Nice cream de plátano y cacao",
+"desc": "Sabor a chocolate intenso sin azúcar.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-fresas",
+"title": "Nice cream de plátano y fresas",
+"desc": "Rosa, cremoso y con todo el sabor de la fresa.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-mango",
+"title": "Nice cream de plátano y mango",
+"desc": "Tropical y suave, como un helado de verano.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-crema-de-cacahuete",
+"title": "Nice cream de plátano y crema de cacahuete",
+"desc": "Cremoso y con un punto salado que engancha.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-arandanos",
+"title": "Nice cream de plátano y arándanos",
+"desc": "Morado, fresco y lleno de antioxidantes.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-pistacho",
+"title": "Nice cream de plátano y pistacho",
+"desc": "Verde pálido, con trocitos de pistacho.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-avellanas-y-cacao",
+"title": "Nice cream de plátano, avellanas y cacao",
+"desc": "Recuerda a la crema de cacao, pero de verdad.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-frambuesas",
+"title": "Nice cream de plátano y frambuesas",
+"desc": "Ácido y dulce a la vez.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-canela-y-nueces",
+"title": "Nice cream de plátano, canela y nueces",
+"desc": "Sabe a bizcocho casero, pero frío.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-y-coco",
+"title": "Nice cream de plátano y coco",
+"desc": "Exótico y muy cremoso.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-crema-de-almendras-y-canela",
+"title": "Nice cream de plátano, crema de almendras y canela",
+"desc": "Suave, con sabor a turrón.",
+"family": "icecream"
+},
+{
+"slug": "nice-cream-de-platano-cerezas-y-chocolate-negro",
+"title": "Nice cream de plátano, cerezas y chocolate negro",
+"desc": "Como una selva negra en versión helado.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-fresas",
+"title": "Helado de yogur griego con fresas",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-frambuesas",
+"title": "Helado de yogur griego con frambuesas",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-arandanos",
+"title": "Helado de yogur griego con arándanos",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-melocoton",
+"title": "Helado de yogur griego con melocotón",
+"desc": "Frozen yogurt casero de melocotón, sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-cerezas",
+"title": "Helado de yogur griego con cerezas",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-higos-y-nueces",
+"title": "Helado de yogur griego con higos y nueces",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-kiwi",
+"title": "Helado de yogur griego con kiwi",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-pina-y-coco",
+"title": "Helado de yogur griego con piña y coco",
+"desc": "Frozen yogurt casero de piña y coco, sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-yogur-griego-con-pistacho-y-frambuesa",
+"title": "Helado de yogur griego con pistacho y frambuesa",
+"desc": "Helado cremoso con proteína del yogur y dulce solo con fruta.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-sandia-y-lima",
+"title": "Polos de sandía y lima",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-melon-y-limon",
+"title": "Polos de melón y limón",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-fresa-y-naranja",
+"title": "Polos de fresa y naranja",
+"desc": "Merienda de verano para pequeños y mayores.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-mango-y-lima",
+"title": "Polos de mango y lima",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-pina-y-coco",
+"title": "Polos de piña y coco",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-kiwi-y-manzana",
+"title": "Polos de kiwi y manzana",
+"desc": "Polos refrescantes de kiwi y manzana, sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-melocoton",
+"title": "Polos de melocotón",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-cereza",
+"title": "Polos de cereza",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-uva-y-limon",
+"title": "Polos de uva y limón",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-mandarina",
+"title": "Polos de mandarina",
+"desc": "Solo fruta triturada y congelada: el polo más sencillo.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-frutos-rojos",
+"title": "Polos de frutos rojos",
+"desc": "Polos refrescantes de frutos rojos, sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-yogur-y-fresa",
+"title": "Polos de yogur y fresa",
+"desc": "Un helado de palo de toda la vida, pero con ingredientes reales.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-yogur-y-arandanos",
+"title": "Polos de yogur y arándanos",
+"desc": "Polos cremosos con lácteo fermentado y fruta.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-yogur-y-mango",
+"title": "Polos de yogur y mango",
+"desc": "Polos de yogur y mango: cremosos y sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-kefir-y-frambuesa",
+"title": "Polos de kéfir y frambuesa",
+"desc": "Polos cremosos con lácteo fermentado y fruta.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-platano-cacao-y-yogur",
+"title": "Polos de plátano, cacao y yogur",
+"desc": "Un helado de palo de toda la vida, pero con ingredientes reales.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-chocolate",
+"title": "Polos de chocolate",
+"desc": "Polos de chocolate: cremosos y sin azúcar añadido.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-yogur-melocoton-y-canela",
+"title": "Polos de yogur, melocotón y canela",
+"desc": "Polos cremosos con lácteo fermentado y fruta.",
+"family": "icecream"
+},
+{
+"slug": "sorbete-de-mango-y-lima",
+"title": "Sorbete de mango y lima",
+"desc": "Sorbete instantáneo hecho solo con fruta congelada.",
+"family": "icecream"
+},
+{
+"slug": "sorbete-de-fresa-y-naranja",
+"title": "Sorbete de fresa y naranja",
+"desc": "Sorbete instantáneo hecho solo con fruta congelada.",
+"family": "icecream"
+},
+{
+"slug": "sorbete-de-pina-y-lima",
+"title": "Sorbete de piña y lima",
+"desc": "Sorbete instantáneo hecho solo con fruta congelada.",
+"family": "icecream"
+},
+{
+"slug": "sorbete-de-melon",
+"title": "Sorbete de melón",
+"desc": "Sorbete instantáneo hecho solo con fruta congelada.",
+"family": "icecream"
+},
+{
+"slug": "sorbete-de-frambuesa",
+"title": "Sorbete de frambuesa",
+"desc": "Sorbete instantáneo hecho solo con fruta congelada.",
+"family": "icecream"
+},
+{
+"slug": "granizado-de-sandia",
+"title": "Granizado de sandía",
+"desc": "Granizado de pura fruta, muy refrescante para los días de calor.",
+"family": "icecream"
+},
+{
+"slug": "granizado-de-melocoton",
+"title": "Granizado de melocotón",
+"desc": "Granizado de pura fruta, muy refrescante para los días de calor.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-aguacate-y-cacao",
+"title": "Helado de aguacate y cacao",
+"desc": "Cremosísimo gracias al aguacate, con sabor a chocolate negro.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-datiles-y-crema-de-almendras",
+"title": "Helado de dátiles y crema de almendras",
+"desc": "Sabe a turrón helado y no lleva azúcar.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-coco-y-pina",
+"title": "Helado de coco y piña",
+"desc": "Inspirado en la piña colada, sin alcohol ni azúcar.",
+"family": "icecream"
+},
+{
+"slug": "semifrio-de-queso-batido-y-frutos-rojos",
+"title": "Semifrío de queso batido y frutos rojos",
+"desc": "Postre helado tipo tarta, alto en proteína.",
+"family": "icecream"
+},
+{
+"slug": "bombones-helados-de-platano-y-chocolate-negro",
+"title": "Bombones helados de plátano y chocolate negro",
+"desc": "Rodajas de plátano bañadas en chocolate 85 % y congeladas.",
+"family": "icecream"
+},
+{
+"slug": "polos-de-platano-con-chocolate-negro-y-avellanas",
+"title": "Polos de plátano con chocolate negro y avellanas",
+"desc": "Medio plátano pinchado en un palo, bañado en chocolate y avellanas.",
+"family": "icecream"
+},
+{
+"slug": "helado-de-kefir-mango-y-jengibre",
+"title": "Helado de kéfir, mango y jengibre",
+"desc": "Fresco, ácido y con un toque picante de jengibre.",
+"family": "icecream"
+}
+]

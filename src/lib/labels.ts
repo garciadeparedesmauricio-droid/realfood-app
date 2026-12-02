@@ -66,3 +66,17 @@ export const GOAL: Record<Enums<"nutrition_goal">, { label: string; hint: string
 
 /** Orden de las comidas en el día. */
 export const MEAL_ORDER: Enums<"meal_type">[] = ["breakfast", "lunch", "snack", "dinner"];
+
+/** Pasillos del súper, en el orden en que se recorren. */
+export const AISLE: Record<Enums<"supermarket_aisle">, string> = {
+  produce: "Frutería y verdulería",
+  meat_fish: "Carnicería y pescadería",
+  dairy_eggs: "Lácteos y huevos",
+  refrigerated: "Refrigerados",
+  bakery: "Panadería",
+  pantry: "Despensa",
+  frozen: "Congelados",
+  other: "Otros",
+};
+
+export const AISLE_ORDER = Object.keys(AISLE) as Enums<"supermarket_aisle">[];

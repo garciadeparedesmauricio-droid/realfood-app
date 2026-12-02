@@ -8,6 +8,7 @@ Scripts en Python que generan el SQL del catálogo oficial de recetas.
 - `fam_main.py`, `fam_more.py`, `fam_breakfast.py`: familias de platos. Cada familia combina componentes
   con pasos, tiempos y cantidades por ración.
 - `fam_icecream.py`, `build4.py`: lote 4, helados, polos y sorbetes sin azúcar añadido (`out/catalog_4_*.sql`).
+- `fam_desserts.py`, `build5.py`: lote 5, postres sin azúcar añadido y 3 ingredientes nuevos (`out/catalog_5_*.sql`).
 - `build3.py`: elige un número fijo de recetas por familia (semilla fija, así que siempre sale lo mismo)
   y escribe `out/catalog_3_ingredients.sql`, `out/catalog_3_NN.sql` (250 recetas por fichero) y
   `out/manifest.json` (para generar las fotos).

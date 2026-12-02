@@ -10,6 +10,7 @@ import { ProcessingBadge } from "@/components/processing-badge";
 import { recipeImageUrl } from "@/components/recipe-card";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { mostSpecificDiets } from "@/lib/diets";
 import { DIFFICULTY, MEAL_TYPE, UNIT } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { cn, formatEuro, formatMinutes, formatNumber } from "@/lib/utils";
@@ -28,7 +29,7 @@ async function getRecipe(slug: string) {
   const { data } = await supabase
     .from("recipes")
     .select(
-      "id, author_id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_diets(diets(code, name_es)), recipe_equipment(kitchen_equipment(code, name_es))",
+      "id, author_id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_equipment(kitchen_equipment(code, name_es))",
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -60,7 +61,7 @@ export default async function RecipePage({
     ? Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, requested))
     : recipe.servings;
 
-  const [{ data: ingredients }, { data: allergens }, { data: userData }] = await Promise.all([
+  const [{ data: ingredients }, { data: allergens }, { data: userData }, dietCodes, { data: dietList }] = await Promise.all([
     supabase.rpc("get_scaled_recipe_ingredients", {
       p_recipe_id: recipe.id,
       p_servings: servings,
@@ -70,6 +71,15 @@ export default async function RecipePage({
       .select("allergens(code, name_es)")
       .eq("recipe_id", recipe.id),
     supabase.auth.getUser(),
+    // diet_codes es una columna calculada (función de la BD): dietas marcadas
+    // por el editor y las que se deducen de ingredientes y macros.
+    supabase
+      .from("recipes")
+      .select("diet_codes")
+      .eq("id", recipe.id)
+      .maybeSingle()
+      .then(({ data }) => ((data as unknown as { diet_codes: string[] } | null)?.diet_codes ?? [])),
+    supabase.from("diets").select("code, name_es, description_es"),
   ]);
 
   const today = todayIso();
@@ -81,7 +91,10 @@ export default async function RecipePage({
 
   const steps = (Array.isArray(recipe.steps) ? recipe.steps : []) as Step[];
   const image = recipeImageUrl(recipe.image_path);
-  const diets = recipe.recipe_diets.map((d) => d.diets).filter(Boolean);
+  const dietByCode = new Map((dietList ?? []).map((d) => [d.code, d]));
+  const diets = mostSpecificDiets(dietCodes)
+    .map((code) => dietByCode.get(code))
+    .filter((d) => d !== undefined);
   const equipment = recipe.recipe_equipment.map((e) => e.kitchen_equipment).filter(Boolean);
   const allergenNames = (allergens ?? []).map((a) => a.allergens?.name_es).filter(Boolean);
 
@@ -104,15 +117,12 @@ export default async function RecipePage({
             </Badge>
           )}
           <ProcessingBadge level={recipe.processing_level} />
-          {recipe.is_vegan ? (
-            <Badge variant="secondary">Vegana</Badge>
-          ) : recipe.is_vegetarian ? (
-            <Badge variant="secondary">Vegetariana</Badge>
-          ) : null}
           {diets.map((d) => (
-            <Badge key={d!.code} variant="outline">
-              {d!.name_es}
-            </Badge>
+            <Link key={d.code} href={`/recetas?dieta=${d.code}`} title={d.description_es ?? undefined}>
+              <Badge variant={d.code === "vegan" || d.code === "vegetarian" ? "secondary" : "outline"}>
+                {d.name_es}
+              </Badge>
+            </Link>
           ))}
         </div>
         <h1 className="text-2xl font-bold tracking-tight">{recipe.title}</h1>

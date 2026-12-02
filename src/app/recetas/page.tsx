@@ -19,7 +19,8 @@ import { cn, formatEuro } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Buscar recetas",
-  description: "Encuentra recetas de comida real por ingrediente, tiempo, calorías, coste, dieta y alérgenos.",
+  description:
+    "Encuentra recetas de comida real por ingrediente, tiempo, calorías, coste, alérgenos y dieta: mediterránea, keto, paleo, vegana, sin gluten…",
 };
 
 type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -63,7 +64,7 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
   const [{ data: userData }, results, diets, allergens, equipment] = await Promise.all([
     supabase.auth.getUser(),
     supabase.rpc("search_recipes", toSearchArgs(filters)),
-    supabase.from("diets").select("code, name_es").order("sort_order"),
+    supabase.from("diets").select("code, name_es, description_es").order("sort_order"),
     supabase.from("allergens").select("code, name_es").order("sort_order"),
     supabase.from("kitchen_equipment").select("code, name_es").order("sort_order"),
   ]);
@@ -75,7 +76,7 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
   const activeCount = countActiveFilters(filters);
 
   const names = new Map<string, string>();
-  (diets.data as Option[] | null)?.forEach((d) => names.set(`diet:${d.code}`, d.name_es));
+  diets.data?.forEach((d) => names.set(`diet:${d.code}`, d.name_es));
   (allergens.data as Option[] | null)?.forEach((a) => names.set(`allergen:${a.code}`, a.name_es));
   (equipment.data as Option[] | null)?.forEach((e) => names.set(`equipment:${e.code}`, e.name_es));
   const chips = activeChips(filters, names);
@@ -89,7 +90,7 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
       <section className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight">Buscar recetas</h1>
         <p className="text-muted-foreground">
-          Filtra por ingrediente, tiempo, calorías, coste, dieta o alérgenos.
+          Filtra por dieta (mediterránea, keto, paleo, vegana…), ingrediente, tiempo, calorías, coste o alérgenos.
         </p>
       </section>
 
@@ -97,7 +98,7 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
         key={formKey}
         filters={filters}
         activeCount={activeCount}
-        diets={(diets.data as Option[] | null) ?? []}
+        diets={diets.data ?? []}
         allergens={(allergens.data as Option[] | null) ?? []}
         equipment={(equipment.data as Option[] | null) ?? []}
         isLoggedIn={isLoggedIn}

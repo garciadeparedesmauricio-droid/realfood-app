@@ -21,9 +21,9 @@ export type Database = {
         Relationships: []
       }
       diets: {
-        Row: { code: string; name_es: string; sort_order: number }
-        Insert: { code: string; name_es: string; sort_order?: number }
-        Update: { code?: string; name_es?: string; sort_order?: number }
+        Row: { code: string; description_es: string | null; name_es: string; sort_order: number }
+        Insert: { code: string; description_es?: string | null; name_es: string; sort_order?: number }
+        Update: { code?: string; description_es?: string | null; name_es?: string; sort_order?: number }
         Relationships: []
       }
       kitchen_equipment: {
@@ -62,6 +62,7 @@ export type Database = {
           fiber_100g: number
           id: string
           is_mediterranean_limited: boolean
+          is_paleo_excluded: boolean
           is_vegan: boolean
           is_vegetarian: boolean
           kcal_100g: number
@@ -89,6 +90,7 @@ export type Database = {
           fiber_100g?: number
           id?: string
           is_mediterranean_limited?: boolean
+          is_paleo_excluded?: boolean
           is_vegan?: boolean
           is_vegetarian?: boolean
           kcal_100g?: number

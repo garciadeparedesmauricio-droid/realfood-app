@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChefHat, Clock, Euro, Minus, Plus } from "lucide-react";
+import { Camera, ChefHat, Clock, Euro, Minus, Plus, Trash2 } from "lucide-react";
 
+import { deleteOwnRecipe } from "@/app/receta-con-fotos/actions";
 import { AddToPlanForm } from "@/components/add-to-plan-form";
 import { MacroPills } from "@/components/macro-pills";
 import { ProcessingBadge } from "@/components/processing-badge";
 import { recipeImageUrl } from "@/components/recipe-card";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { DIFFICULTY, MEAL_TYPE, UNIT } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { cn, formatEuro, formatMinutes, formatNumber } from "@/lib/utils";
@@ -27,7 +28,7 @@ async function getRecipe(slug: string) {
   const { data } = await supabase
     .from("recipes")
     .select(
-      "id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_diets(diets(code, name_es)), recipe_equipment(kitchen_equipment(code, name_es))",
+      "id, author_id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_diets(diets(code, name_es)), recipe_equipment(kitchen_equipment(code, name_es))",
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -84,6 +85,7 @@ export default async function RecipePage({
   const equipment = recipe.recipe_equipment.map((e) => e.kitchen_equipment).filter(Boolean);
   const allergenNames = (allergens ?? []).map((a) => a.allergens?.name_es).filter(Boolean);
 
+  const isOwn = !!userData.user && recipe.author_id === userData.user.id;
   const servingsHref = (n: number) => `/recetas/${recipe.slug}?raciones=${n}`;
 
   return (
@@ -95,6 +97,12 @@ export default async function RecipePage({
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
+          {isOwn && (
+            <Badge className="gap-1">
+              <Camera className="size-3" aria-hidden />
+              Tu receta
+            </Badge>
+          )}
           <ProcessingBadge level={recipe.processing_level} />
           {recipe.is_vegan ? (
             <Badge variant="secondary">Vegana</Badge>
@@ -253,6 +261,19 @@ export default async function RecipePage({
           </p>
         )}
       </section>
+
+      {isOwn && (
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-sm text-muted-foreground">
+          <p>Receta privada: solo la ves tú. Los macros se calculan con el catálogo de ingredientes.</p>
+          <form action={deleteOwnRecipe}>
+            <input type="hidden" name="recipe" value={recipe.id} />
+            <Button type="submit" variant="outline" size="sm" className="text-destructive">
+              <Trash2 aria-hidden />
+              Borrar receta
+            </Button>
+          </form>
+        </footer>
+      )}
     </article>
   );
 }

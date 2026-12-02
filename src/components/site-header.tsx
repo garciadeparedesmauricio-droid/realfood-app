@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   CalendarDays,
+  Camera,
   Leaf,
   LineChart,
   LogIn,
@@ -45,6 +46,14 @@ export async function SiteHeader() {
           </Link>
           {user && (
             <>
+              <Link
+                href="/receta-con-fotos"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                <Camera aria-hidden />
+                <span className="hidden md:inline">Con fotos</span>
+                <span className="sr-only md:hidden">Receta con fotos</span>
+              </Link>
               <Link
                 href="/plan"
                 className={buttonVariants({ variant: "ghost", size: "sm" })}

@@ -327,6 +327,46 @@ export type Database = {
           { foreignKeyName: "packaged_products_ingredient_id_fkey"; columns: ["ingredient_id"]; isOneToOne: false; referencedRelation: "ingredients"; referencedColumns: ["id"] },
         ]
       }
+      photo_recipe_scans: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          detected_items: Json
+          error_message: string | null
+          id: string
+          input_tokens: number | null
+          mode: "ingredients" | "dish"
+          model: string | null
+          notes: string | null
+          output_tokens: number | null
+          photo_paths: string[]
+          profile_id: string
+          recipe_id: string | null
+          servings: number
+          status: "pending" | "completed" | "failed"
+        }
+        Insert: {
+          id?: string
+          mode?: "ingredients" | "dish"
+          notes?: string | null
+          photo_paths: string[]
+          servings?: number
+        }
+        Update: {
+          completed_at?: string | null
+          detected_items?: Json
+          error_message?: string | null
+          input_tokens?: number | null
+          model?: string | null
+          output_tokens?: number | null
+          recipe_id?: string | null
+          status?: "pending" | "completed" | "failed"
+        }
+        Relationships: [
+          { foreignKeyName: "photo_recipe_scans_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "photo_recipe_scans_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
       product_scans: {
         Row: { id: number; product_id: string; profile_id: string; scanned_at: string }
         Insert: { id?: never; product_id: string; profile_id: string; scanned_at?: string }

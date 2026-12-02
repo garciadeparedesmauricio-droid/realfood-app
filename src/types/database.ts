@@ -108,6 +108,56 @@ export type Database = {
           { foreignKeyName: "ingredients_created_by_fkey"; columns: ["created_by"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ]
       }
+      meal_plans: {
+        Row: { created_at: string; id: string; notes_es: string | null; profile_id: string; updated_at: string; week_start: string }
+        Insert: { created_at?: string; id?: string; notes_es?: string | null; profile_id?: string; updated_at?: string; week_start: string }
+        Update: { created_at?: string; id?: string; notes_es?: string | null; profile_id?: string; updated_at?: string; week_start?: string }
+        Relationships: [
+          { foreignKeyName: "meal_plans_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      meal_plan_entries: {
+        Row: {
+          created_at: string
+          day_of_week: number
+          eaten_servings: number
+          id: string
+          is_done: boolean
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          plan_id: string
+          position: number
+          recipe_id: string
+          servings: number
+        }
+        Insert: {
+          created_at?: string
+          day_of_week: number
+          eaten_servings?: number
+          id?: string
+          is_done?: boolean
+          meal_type: Database["public"]["Enums"]["meal_type"]
+          plan_id: string
+          position?: number
+          recipe_id: string
+          servings?: number
+        }
+        Update: {
+          created_at?: string
+          day_of_week?: number
+          eaten_servings?: number
+          id?: string
+          is_done?: boolean
+          meal_type?: Database["public"]["Enums"]["meal_type"]
+          plan_id?: string
+          position?: number
+          recipe_id?: string
+          servings?: number
+        }
+        Relationships: [
+          { foreignKeyName: "meal_plan_entries_plan_id_fkey"; columns: ["plan_id"]; isOneToOne: false; referencedRelation: "meal_plans"; referencedColumns: ["id"] },
+          { foreignKeyName: "meal_plan_entries_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+        ]
+      }
       packaged_product_allergens: {
         Row: { allergen_code: string; product_id: string }
         Insert: { allergen_code: string; product_id: string }
@@ -350,6 +400,58 @@ export type Database = {
       }
     }
     Functions: {
+      calculate_nutrition_targets: {
+        Args: {
+          p_sex: Database["public"]["Enums"]["biological_sex"] | null
+          p_birth_date: string | null
+          p_height_cm: number | null
+          p_weight_kg: number | null
+          p_activity_level: Database["public"]["Enums"]["activity_level"] | null
+          p_goal?: Database["public"]["Enums"]["nutrition_goal"]
+          p_on_date?: string
+        }
+        Returns: {
+          age_years: number | null
+          bmr_kcal: number | null
+          tdee_kcal: number | null
+          target_kcal: number | null
+          protein_g: number | null
+          fat_g: number | null
+          carbs_g: number | null
+          missing_fields: string[]
+        }[]
+      }
+      generate_meal_plan: {
+        Args: { p_week_start: string; p_replace?: boolean }
+        Returns: string
+      }
+      get_meal_plan_day_totals: {
+        Args: { p_plan_id: string }
+        Returns: {
+          day_of_week: number
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+          fiber_g: number
+          cost_eur: number
+          missing_price: boolean
+          meals: number
+        }[]
+      }
+      get_my_nutrition_targets: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          age_years: number | null
+          bmr_kcal: number | null
+          tdee_kcal: number | null
+          target_kcal: number | null
+          protein_g: number | null
+          fat_g: number | null
+          carbs_g: number | null
+          missing_fields: string[]
+        }[]
+      }
       get_scaled_recipe_ingredients: {
         Args: { p_recipe_id: string; p_servings: number }
         Returns: {

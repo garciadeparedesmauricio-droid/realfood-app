@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Leaf, LogIn, LogOut, Search } from "lucide-react";
+import { CalendarDays, Leaf, LogIn, LogOut, Search, User } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
@@ -23,13 +23,32 @@ export async function SiteHeader() {
             className={buttonVariants({ variant: "ghost", size: "sm" })}
           >
             <Search aria-hidden />
-            Recetas
+            <span className="sr-only sm:not-sr-only">Recetas</span>
           </Link>
+          {user && (
+            <>
+              <Link
+                href="/plan"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                <CalendarDays aria-hidden />
+                <span className="hidden sm:inline">Mi plan</span>
+                <span className="sr-only sm:hidden">Mi plan</span>
+              </Link>
+              <Link
+                href="/perfil"
+                className={buttonVariants({ variant: "ghost", size: "sm" })}
+              >
+                <User aria-hidden />
+                <span className="sr-only">Mi perfil</span>
+              </Link>
+            </>
+          )}
           {user ? (
             <form action="/auth/signout" method="post">
               <Button variant="ghost" size="sm" type="submit">
                 <LogOut aria-hidden />
-                Salir
+                <span className="sr-only sm:not-sr-only">Salir</span>
               </Button>
             </form>
           ) : (

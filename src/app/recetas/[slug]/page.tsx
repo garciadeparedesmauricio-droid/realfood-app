@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChefHat, Clock, Euro, Minus, Plus } from "lucide-react";
 
+import { AddToPlanForm } from "@/components/add-to-plan-form";
 import { MacroPills } from "@/components/macro-pills";
 import { ProcessingBadge } from "@/components/processing-badge";
 import { recipeImageUrl } from "@/components/recipe-card";
@@ -11,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { DIFFICULTY, MEAL_TYPE, UNIT } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
 import { cn, formatEuro, formatMinutes, formatNumber } from "@/lib/utils";
+import { addDays, formatWeekRange, isoDayOfWeek, mondayOf, todayIso } from "@/lib/week";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<{ raciones?: string }>;
@@ -57,7 +59,7 @@ export default async function RecipePage({
     ? Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, requested))
     : recipe.servings;
 
-  const [{ data: ingredients }, { data: allergens }] = await Promise.all([
+  const [{ data: ingredients }, { data: allergens }, { data: userData }] = await Promise.all([
     supabase.rpc("get_scaled_recipe_ingredients", {
       p_recipe_id: recipe.id,
       p_servings: servings,
@@ -66,7 +68,15 @@ export default async function RecipePage({
       .from("recipe_allergens")
       .select("allergens(code, name_es)")
       .eq("recipe_id", recipe.id),
+    supabase.auth.getUser(),
   ]);
+
+  const today = todayIso();
+  const thisWeek = mondayOf(today);
+  const planWeeks = [0, 1, 2].map((n) => {
+    const value = addDays(thisWeek, n * 7);
+    return { value, label: n === 0 ? "Esta semana" : n === 1 ? "La próxima" : formatWeekRange(value) };
+  });
 
   const steps = (Array.isArray(recipe.steps) ? recipe.steps : []) as Step[];
   const image = recipeImageUrl(recipe.image_path);
@@ -137,6 +147,26 @@ export default async function RecipePage({
           Fibra: {formatNumber(recipe.fiber_per_serving)} g. Valores orientativos.
         </p>
       </section>
+
+      {userData.user ? (
+        <AddToPlanForm
+          recipeId={recipe.id}
+          servings={servings}
+          mealTypes={recipe.meal_types}
+          weeks={planWeeks}
+          defaultDay={isoDayOfWeek(today)}
+        />
+      ) : (
+        <p className="rounded-xl border p-4 text-sm">
+          <Link
+            href={`/login?next=/recetas/${recipe.slug}`}
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
+            Entra
+          </Link>{" "}
+          para añadir esta receta a tu plan semanal.
+        </p>
+      )}
 
       <section className="space-y-3">
         <div className="flex items-center justify-between gap-4">

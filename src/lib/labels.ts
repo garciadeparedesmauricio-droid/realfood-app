@@ -44,3 +44,25 @@ export const UNIT: Record<Enums<"measure_unit">, { one: string; many: string }> 
   tsp: { one: "cucharadita", many: "cucharaditas" },
   pinch: { one: "pizca", many: "pizcas" },
 };
+
+export const SEX: Record<Enums<"biological_sex">, string> = {
+  male: "Hombre",
+  female: "Mujer",
+};
+
+export const ACTIVITY_LEVEL: Record<Enums<"activity_level">, { label: string; hint: string }> = {
+  sedentary: { label: "Sedentaria", hint: "Trabajo sentado y casi nada de ejercicio" },
+  light: { label: "Ligera", hint: "Ejercicio suave 1 a 3 días por semana" },
+  moderate: { label: "Moderada", hint: "Ejercicio 3 a 5 días por semana" },
+  active: { label: "Alta", hint: "Ejercicio intenso 6 o 7 días por semana" },
+  very_active: { label: "Muy alta", hint: "Trabajo físico o entrenas dos veces al día" },
+};
+
+export const GOAL: Record<Enums<"nutrition_goal">, { label: string; hint: string }> = {
+  fat_loss: { label: "Perder grasa", hint: "Déficit moderado del 15 %" },
+  maintenance: { label: "Mantenerme", hint: "Comer lo que gastas" },
+  muscle_gain: { label: "Ganar músculo", hint: "Superávit ligero del 10 %" },
+};
+
+/** Orden de las comidas en el día. */
+export const MEAL_ORDER: Enums<"meal_type">[] = ["breakfast", "lunch", "snack", "dinner"];

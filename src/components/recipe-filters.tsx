@@ -18,11 +18,12 @@ import {
 import { cn, formatEuro } from "@/lib/utils";
 
 type Option = { code: string; name_es: string };
+type DietOption = Option & { description_es?: string | null };
 
 type Props = {
   filters: Filters;
   activeCount: number;
-  diets: Option[];
+  diets: DietOption[];
   allergens: Option[];
   equipment: Option[];
   isLoggedIn: boolean;
@@ -40,15 +41,19 @@ function Chip({
   checked,
   children,
   type = "checkbox",
+  title,
+  className,
 }: {
   name: string;
   value: string;
   checked: boolean;
   children: React.ReactNode;
   type?: "checkbox" | "radio";
+  title?: string;
+  className?: string;
 }) {
   return (
-    <label className={chip}>
+    <label className={cn(chip, className)} title={title}>
       <input type={type} name={name} value={value} defaultChecked={checked} className="sr-only" />
       {children}
     </label>
@@ -150,6 +155,28 @@ export function RecipeFilters({ filters, activeCount, diets, allergens, equipmen
         )}
       </div>
 
+      {diets.length > 0 && (
+        <fieldset className="space-y-2">
+          <legend className="text-sm font-medium">Dieta</legend>
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            {diets
+              .filter((d) => d.code !== "omnivore")
+              .map((d) => (
+                <Chip
+                  key={d.code}
+                  name="dieta"
+                  value={d.code}
+                  checked={filters.dieta.includes(d.code)}
+                  title={d.description_es ?? undefined}
+                  className="shrink-0 whitespace-nowrap"
+                >
+                  {d.name_es}
+                </Chip>
+              ))}
+          </div>
+        </fieldset>
+      )}
+
       <details className="group rounded-lg border" open={activeCount > 0}>
         <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
           <SlidersHorizontal className="size-4" aria-hidden />
@@ -229,18 +256,6 @@ export function RecipeFilters({ filters, activeCount, diets, allergens, equipmen
               </Chip>
             ))}
           </Group>
-
-          {diets.length > 0 && (
-            <Group title="Dieta">
-              {diets
-                .filter((d) => d.code !== "omnivore")
-                .map((d) => (
-                  <Chip key={d.code} name="dieta" value={d.code} checked={filters.dieta.includes(d.code)}>
-                    {d.name_es}
-                  </Chip>
-                ))}
-            </Group>
-          )}
 
           {allergens.length > 0 && (
             <Group title="Sin alérgenos">

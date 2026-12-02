@@ -130,6 +130,7 @@ export function recipeSearchHref(f: Partial<RecipeFilters>): string {
   return qs ? `/recetas?${qs}` : "/recetas";
 }
 
+/** Filtros activos dentro del panel plegable (dieta, perfil y favoritas van fuera). */
 export function countActiveFilters(f: RecipeFilters): number {
   return (
     (f.momento ? 1 : 0) +
@@ -138,10 +139,7 @@ export function countActiveFilters(f: RecipeFilters): number {
     (f.proteina ? 1 : 0) +
     (f.coste ? 1 : 0) +
     f.semaforo.length +
-    f.dieta.length +
     f.sin.length +
-    f.equipo.length +
-    (f.favoritas ? 1 : 0) +
-    (f.perfil ? 1 : 0)
+    f.equipo.length
   );
 }

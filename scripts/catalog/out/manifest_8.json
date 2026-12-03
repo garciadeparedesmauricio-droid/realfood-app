@@ -1,0 +1,434 @@
+[
+{
+"slug": "pollo-asado-entero-con-limon-y-romero",
+"title": "Pollo asado entero con limón y romero",
+"desc": "El pollo asado de toda la vida, dorado y jugoso, con patatas.",
+"family": "pollo"
+},
+{
+"slug": "pollo-guisado-con-verduras",
+"title": "Pollo guisado con verduras",
+"desc": "Guiso casero de pollo con hueso, tierno y con mucha salsa.",
+"family": "pollo"
+},
+{
+"slug": "pollo-al-ajillo",
+"title": "Pollo al ajillo",
+"desc": "Pollo troceado frito despacio con muchos ajos y un toque de vinagre.",
+"family": "pollo"
+},
+{
+"slug": "pollo-en-pepitoria",
+"title": "Pollo en pepitoria",
+"desc": "Pollo guisado en salsa de almendra, azafrán y yema de huevo cocido.",
+"family": "pollo"
+},
+{
+"slug": "muslos-de-pollo-al-horno-con-patatas-y-pimientos",
+"title": "Muslos de pollo al horno con patatas y pimientos",
+"desc": "Bandeja de horno con muslos dorados, patata y pimiento.",
+"family": "pollo"
+},
+{
+"slug": "muslos-de-pollo-en-freidora-de-aire-con-especias",
+"title": "Muslos de pollo en freidora de aire con especias",
+"desc": "Muslos crujientes en la airfryer con pimentón y ajo.",
+"family": "pollo"
+},
+{
+"slug": "muslos-de-pollo-al-limon-y-tomillo",
+"title": "Muslos de pollo al limón y tomillo",
+"desc": "Muslos asados con limón, ajo y tomillo, con su salsa.",
+"family": "pollo"
+},
+{
+"slug": "alitas-de-pollo-al-horno-con-pimenton",
+"title": "Alitas de pollo al horno con pimentón",
+"desc": "Alitas crujientes al horno, sin freír, con pimentón de la Vera.",
+"family": "pollo"
+},
+{
+"slug": "alitas-de-pollo-en-freidora-de-aire-con-limon-y-ajo",
+"title": "Alitas de pollo en freidora de aire con limón y ajo",
+"desc": "Alitas doradas en la airfryer con ajo, limón y perejil.",
+"family": "pollo"
+},
+{
+"slug": "arroz-con-pollo-y-verduras",
+"title": "Arroz con pollo y verduras",
+"desc": "Arroz de cazuela con pollo troceado, judías verdes y pimiento.",
+"family": "pollo"
+},
+{
+"slug": "pollo-al-chilindron",
+"title": "Pollo al chilindrón",
+"desc": "Pollo guisado con pimientos rojos y tomate, receta aragonesa.",
+"family": "pollo"
+},
+{
+"slug": "sopa-de-pollo-con-fideos-integrales",
+"title": "Sopa de pollo con fideos integrales",
+"desc": "Caldo casero de pollo con verduras y fideos integrales.",
+"family": "pollo"
+},
+{
+"slug": "conejo-al-ajillo",
+"title": "Conejo al ajillo",
+"desc": "El clásico de tapa: conejo frito con ajos, tomillo y un toque de vinagre.",
+"family": "conejo"
+},
+{
+"slug": "conejo-al-salmorejo-canario",
+"title": "Conejo al salmorejo canario",
+"desc": "Conejo marinado en mojo de ajo, pimentón y comino, con papas.",
+"family": "conejo"
+},
+{
+"slug": "conejo-guisado-con-setas",
+"title": "Conejo guisado con setas",
+"desc": "Guiso de monte con conejo y setas de temporada.",
+"family": "conejo"
+},
+{
+"slug": "conejo-al-horno-con-hierbas-y-patatas",
+"title": "Conejo al horno con hierbas y patatas",
+"desc": "Conejo asado con romero, tomillo y patatas panaderas.",
+"family": "conejo"
+},
+{
+"slug": "arroz-con-conejo-y-verduras",
+"title": "Arroz con conejo y verduras",
+"desc": "Arroz seco de paella con conejo, judía verde y garrofón.",
+"family": "conejo"
+},
+{
+"slug": "conejo-guisado-con-patatas",
+"title": "Conejo guisado con patatas",
+"desc": "Guiso de cuchara de conejo con patatas y zanahoria.",
+"family": "conejo"
+},
+{
+"slug": "conejo-en-salsa-de-almendras",
+"title": "Conejo en salsa de almendras",
+"desc": "Conejo guisado en salsa de almendra, ajo y azafrán.",
+"family": "conejo"
+},
+{
+"slug": "conejo-a-la-mostaza",
+"title": "Conejo a la mostaza",
+"desc": "Conejo en cazuela con salsa de mostaza y yogur.",
+"family": "conejo"
+},
+{
+"slug": "costillas-de-cerdo-al-horno-con-romero",
+"title": "Costillas de cerdo al horno con romero",
+"desc": "Costillas asadas lentamente con ajo, romero y pimentón, sin salsas industriales.",
+"family": "cerdo"
+},
+{
+"slug": "costillas-de-cerdo-en-freidora-de-aire",
+"title": "Costillas de cerdo en freidora de aire",
+"desc": "Costillas tiernas y doradas en la airfryer con especias.",
+"family": "cerdo"
+},
+{
+"slug": "presa-iberica-a-la-plancha-con-pimientos-de-padron",
+"title": "Presa ibérica a la plancha con pimientos de padrón",
+"desc": "Presa jugosa a la plancha con pimientos verdes salteados.",
+"family": "cerdo"
+},
+{
+"slug": "secreto-iberico-con-patatas-al-horno-y-ensalada",
+"title": "Secreto ibérico con patatas al horno y ensalada",
+"desc": "Secreto a la plancha con patatas asadas y ensalada de tomate.",
+"family": "cerdo"
+},
+{
+"slug": "secreto-iberico-con-mojo-verde-y-papas",
+"title": "Secreto ibérico con mojo verde y papas",
+"desc": "Secreto a la plancha con mojo verde de cilantro y patatas nuevas.",
+"family": "cerdo"
+},
+{
+"slug": "carrilladas-de-cerdo-iberico-estofadas",
+"title": "Carrilladas de cerdo ibérico estofadas",
+"desc": "Carrilladas melosas que se deshacen en la boca.",
+"family": "cerdo"
+},
+{
+"slug": "carrilladas-de-cerdo-con-pure-de-patata",
+"title": "Carrilladas de cerdo con puré de patata",
+"desc": "Carrilladas guisadas sobre un puré de patata con aceite de oliva.",
+"family": "cerdo"
+},
+{
+"slug": "codillo-de-cerdo-asado-con-chucrut-casero",
+"title": "Codillo de cerdo asado con chucrut casero",
+"desc": "Codillo cocido y asado, con col fermentada rápida y mostaza.",
+"family": "cerdo"
+},
+{
+"slug": "presa-iberica-con-pure-de-calabaza",
+"title": "Presa ibérica con puré de calabaza",
+"desc": "Presa a la plancha sobre un puré suave de calabaza asada.",
+"family": "cerdo"
+},
+{
+"slug": "costillas-de-cerdo-guisadas-con-patatas",
+"title": "Costillas de cerdo guisadas con patatas",
+"desc": "Guiso de cuchara de costilla con patatas y pimentón.",
+"family": "cerdo"
+},
+{
+"slug": "magret-de-pato-con-salsa-de-naranja",
+"title": "Magret de pato con salsa de naranja",
+"desc": "Magret a la plancha, rosado por dentro, con salsa natural de naranja.",
+"family": "pato"
+},
+{
+"slug": "magret-de-pato-con-manzana-asada",
+"title": "Magret de pato con manzana asada",
+"desc": "Magret en lonchas con manzana asada a la canela.",
+"family": "pato"
+},
+{
+"slug": "muslos-de-pato-al-horno-con-peras",
+"title": "Muslos de pato al horno con peras",
+"desc": "Muslos de pato asados despacio con peras y tomillo.",
+"family": "pato"
+},
+{
+"slug": "arroz-con-pato-y-setas",
+"title": "Arroz con pato y setas",
+"desc": "Arroz meloso con muslo de pato desmigado y setas.",
+"family": "pato"
+},
+{
+"slug": "ensalada-de-magret-de-pato-con-naranja-y-nueces",
+"title": "Ensalada de magret de pato con naranja y nueces",
+"desc": "Lonchas de magret sobre canónigos con naranja y nueces.",
+"family": "pato"
+},
+{
+"slug": "codornices-estofadas-con-verduras",
+"title": "Codornices estofadas con verduras",
+"desc": "Codornices guisadas con cebolla, zanahoria y laurel.",
+"family": "codorniz"
+},
+{
+"slug": "codornices-a-la-plancha-con-ajo-y-perejil",
+"title": "Codornices a la plancha con ajo y perejil",
+"desc": "Codornices abiertas a la plancha con ajada de perejil.",
+"family": "codorniz"
+},
+{
+"slug": "codornices-en-escabeche",
+"title": "Codornices en escabeche",
+"desc": "Codornices en escabeche suave de vinagre, laurel y verduras.",
+"family": "codorniz"
+},
+{
+"slug": "pintada-asada-con-uvas",
+"title": "Pintada asada con uvas",
+"desc": "Pintada al horno con uvas y tomillo, jugosa y aromática.",
+"family": "pintada"
+},
+{
+"slug": "pintada-guisada-con-castanas-y-setas",
+"title": "Pintada guisada con castañas y setas",
+"desc": "Guiso otoñal de pintada con castañas y setas.",
+"family": "pintada"
+},
+{
+"slug": "estofado-de-ciervo-con-verduras",
+"title": "Estofado de ciervo con verduras",
+"desc": "Guiso de caza con verduras de raíz y hierbas del monte.",
+"family": "caza"
+},
+{
+"slug": "solomillo-de-ciervo-con-pure-de-castanas",
+"title": "Solomillo de ciervo con puré de castañas",
+"desc": "Medallones de ciervo a la plancha sobre puré de castañas.",
+"family": "caza"
+},
+{
+"slug": "albondigas-de-ciervo-en-salsa-de-setas",
+"title": "Albóndigas de ciervo en salsa de setas",
+"desc": "Albóndigas de caza en salsa de setas y tomillo.",
+"family": "caza"
+},
+{
+"slug": "jabali-estofado",
+"title": "Jabalí estofado",
+"desc": "Guiso tradicional de jabalí, cocinado despacio con verduras y hierbas.",
+"family": "caza"
+},
+{
+"slug": "jabali-con-castanas-y-setas",
+"title": "Jabalí con castañas y setas",
+"desc": "Jabalí guisado con castañas y setas, sabor de otoño.",
+"family": "caza"
+},
+{
+"slug": "perdiz-estofada-a-la-toledana",
+"title": "Perdiz estofada a la toledana",
+"desc": "Perdices guisadas con cebolla, ajo, laurel y un toque de vinagre.",
+"family": "caza"
+},
+{
+"slug": "perdiz-en-escabeche",
+"title": "Perdiz en escabeche",
+"desc": "Perdiz en escabeche casero de vinagre y especias, se sirve templada o fría.",
+"family": "caza"
+},
+{
+"slug": "arroz-con-perdiz",
+"title": "Arroz con perdiz",
+"desc": "Arroz meloso de caza con perdiz desmigada y setas.",
+"family": "caza"
+},
+{
+"slug": "faisan-asado-con-manzana",
+"title": "Faisán asado con manzana",
+"desc": "Faisán al horno con manzana, cebolla y tomillo.",
+"family": "caza"
+},
+{
+"slug": "faisan-guisado-con-setas",
+"title": "Faisán guisado con setas",
+"desc": "Guiso de faisán con setas y verduras.",
+"family": "caza"
+},
+{
+"slug": "higado-de-ternera-encebollado",
+"title": "Hígado de ternera encebollado",
+"desc": "Filetes de hígado a la plancha con cebolla pochada.",
+"family": "visceras"
+},
+{
+"slug": "higado-de-ternera-con-pimientos-y-tomate",
+"title": "Hígado de ternera con pimientos y tomate",
+"desc": "Hígado salteado con pimientos rojos y verdes y tomate.",
+"family": "visceras"
+},
+{
+"slug": "higaditos-de-pollo-al-ajillo",
+"title": "Higaditos de pollo al ajillo",
+"desc": "Hígados de pollo salteados con ajo, guindilla y perejil.",
+"family": "visceras"
+},
+{
+"slug": "pate-casero-de-higaditos-de-pollo",
+"title": "Paté casero de higaditos de pollo",
+"desc": "Paté sencillo de hígado de pollo con cebolla y tomillo, sin conservantes.",
+"family": "visceras"
+},
+{
+"slug": "rinones-de-cordero-al-vinagre-de-jerez",
+"title": "Riñones de cordero al vinagre de Jerez",
+"desc": "Riñones salteados con cebolla, ajo y vinagre de Jerez.",
+"family": "visceras"
+},
+{
+"slug": "callos-de-ternera-a-la-madrilena",
+"title": "Callos de ternera a la madrileña",
+"desc": "Callos guisados con pimentón, garbanzos y un poco de chorizo.",
+"family": "visceras"
+},
+{
+"slug": "mollejas-de-cordero-a-la-plancha-con-ajo",
+"title": "Mollejas de cordero a la plancha con ajo",
+"desc": "Mollejas doradas y crujientes con ajo y perejil.",
+"family": "visceras"
+},
+{
+"slug": "encebollado-de-higaditos-de-pollo-con-patatas",
+"title": "Encebollado de higaditos de pollo con patatas",
+"desc": "Higaditos con cebolla pochada y patatas al horno.",
+"family": "visceras"
+},
+{
+"slug": "lasana-de-ternera-y-berenjena-sin-pasta",
+"title": "Lasaña de ternera y berenjena sin pasta",
+"desc": "Capas de berenjena asada con boloñesa de ternera y queso gratinado.",
+"family": "ternera picada"
+},
+{
+"slug": "calabacines-rellenos-de-ternera",
+"title": "Calabacines rellenos de ternera",
+"desc": "Barquitas de calabacín rellenas de ternera y tomate, gratinadas.",
+"family": "ternera picada"
+},
+{
+"slug": "pastel-de-carne-y-coliflor",
+"title": "Pastel de carne y coliflor",
+"desc": "Picadillo de ternera con verduras cubierto de puré de coliflor gratinado.",
+"family": "ternera picada"
+},
+{
+"slug": "kafta-de-ternera-con-hummus",
+"title": "Kafta de ternera con hummus",
+"desc": "Brochetas de ternera especiada a la plancha con hummus casero.",
+"family": "ternera picada"
+},
+{
+"slug": "tacos-de-ternera-picada-con-pico-de-gallo",
+"title": "Tacos de ternera picada con pico de gallo",
+"desc": "Tortillas de maíz con ternera especiada, pico de gallo y aguacate.",
+"family": "ternera picada"
+},
+{
+"slug": "albondigas-de-ternera-en-salsa-de-almendras",
+"title": "Albóndigas de ternera en salsa de almendras",
+"desc": "Albóndigas caseras en salsa de almendra y azafrán.",
+"family": "ternera picada"
+},
+{
+"slug": "lentejas-estofadas-con-chorizo-y-verduras",
+"title": "Lentejas estofadas con chorizo y verduras",
+"desc": "Lentejas de la abuela con un poco de chorizo y mucha verdura.",
+"family": "embutidos"
+},
+{
+"slug": "patatas-a-la-riojana",
+"title": "Patatas a la riojana",
+"desc": "Guiso de patatas cascadas con chorizo y pimentón.",
+"family": "embutidos"
+},
+{
+"slug": "garbanzos-con-espinacas-y-chorizo",
+"title": "Garbanzos con espinacas y chorizo",
+"desc": "Garbanzos salteados con espinacas, comino y un poco de chorizo.",
+"family": "embutidos"
+},
+{
+"slug": "huevos-rotos-con-chorizo-y-pimientos",
+"title": "Huevos rotos con chorizo y pimientos",
+"desc": "Patatas al horno, pimientos, huevo y un poco de chorizo.",
+"family": "embutidos"
+},
+{
+"slug": "morcilla-de-cebolla-con-pimientos-asados",
+"title": "Morcilla de cebolla con pimientos asados",
+"desc": "Rodajas de morcilla a la plancha con pimientos rojos asados.",
+"family": "embutidos"
+},
+{
+"slug": "revuelto-de-morcilla-con-pinones-y-manzana",
+"title": "Revuelto de morcilla con piñones y manzana",
+"desc": "Revuelto de huevo con morcilla, manzana salteada y piñones.",
+"family": "embutidos"
+},
+{
+"slug": "lacon-con-grelos-y-patatas",
+"title": "Lacón con grelos y patatas",
+"desc": "Clásico gallego: lacón cocido con grelos (o col), patata y pimentón.",
+"family": "embutidos"
+},
+{
+"slug": "alubias-blancas-con-lacon-y-verduras",
+"title": "Alubias blancas con lacón y verduras",
+"desc": "Alubias guisadas con lacón, zanahoria y puerro.",
+"family": "embutidos"
+}
+]

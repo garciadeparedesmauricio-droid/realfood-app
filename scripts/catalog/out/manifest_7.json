@@ -1,0 +1,320 @@
+[
+{
+"slug": "pierna-de-cordero-asada-con-patatas-panaderas",
+"title": "Pierna de cordero asada con patatas panaderas",
+"desc": "El asado de domingo: cordero jugoso sobre una cama de patata y cebolla.",
+"family": "cordero"
+},
+{
+"slug": "paletilla-de-cordero-lechal-al-horno-con-romero",
+"title": "Paletilla de cordero lechal al horno con romero",
+"desc": "Paletilla lechal asada lentamente, crujiente por fuera y melosa por dentro.",
+"family": "cordero"
+},
+{
+"slug": "chuletillas-de-cordero-a-la-plancha-con-pimientos-asados",
+"title": "Chuletillas de cordero a la plancha con pimientos asados",
+"desc": "Chuletillas doradas con pimientos rojos asados y ajo.",
+"family": "cordero"
+},
+{
+"slug": "chuletillas-de-cordero-en-freidora-de-aire-con-patatas",
+"title": "Chuletillas de cordero en freidora de aire con patatas",
+"desc": "Chuletillas y patatas en la airfryer, sin apenas aceite.",
+"family": "cordero"
+},
+{
+"slug": "caldereta-de-cordero",
+"title": "Caldereta de cordero",
+"desc": "Guiso pastoril de cordero con pimientos y pimentón, como en Extremadura.",
+"family": "cordero"
+},
+{
+"slug": "cordero-al-chilindron",
+"title": "Cordero al chilindrón",
+"desc": "Cordero guisado con pimiento rojo y tomate, receta aragonesa de toda la vida.",
+"family": "cordero"
+},
+{
+"slug": "cordero-guisado-con-garbanzos-y-comino",
+"title": "Cordero guisado con garbanzos y comino",
+"desc": "Guiso especiado al estilo moruno con garbanzos.",
+"family": "cordero"
+},
+{
+"slug": "tajin-de-cordero-con-datiles-y-almendras",
+"title": "Tajín de cordero con dátiles y almendras",
+"desc": "Cordero a fuego lento con especias, dátiles y almendras tostadas.",
+"family": "cordero"
+},
+{
+"slug": "albondigas-de-cordero-con-hierbabuena-y-salsa-de-yogur",
+"title": "Albóndigas de cordero con hierbabuena y salsa de yogur",
+"desc": "Albóndigas al horno con hierbabuena y una salsa fresca de yogur y pepino.",
+"family": "cordero"
+},
+{
+"slug": "kofta-de-cordero-con-ensalada-de-pepino-y-tomate",
+"title": "Kofta de cordero con ensalada de pepino y tomate",
+"desc": "Brochetas de carne especiada a la plancha con ensalada fresca.",
+"family": "cordero"
+},
+{
+"slug": "hamburguesa-de-cordero-con-queso-feta-y-rucula",
+"title": "Hamburguesa de cordero con queso feta y rúcula",
+"desc": "Hamburguesa casera de cordero en pan integral con feta y rúcula.",
+"family": "cordero"
+},
+{
+"slug": "musaka-ligera-de-cordero-y-berenjena",
+"title": "Musaka ligera de cordero y berenjena",
+"desc": "Capas de berenjena asada, cordero en salsa de tomate y yogur gratinado.",
+"family": "cordero"
+},
+{
+"slug": "pastel-de-cordero-y-boniato",
+"title": "Pastel de cordero y boniato",
+"desc": "Picadillo de cordero con verduras cubierto de puré de boniato gratinado.",
+"family": "cordero"
+},
+{
+"slug": "brochetas-de-cordero-con-pimiento-y-cebolla",
+"title": "Brochetas de cordero con pimiento y cebolla",
+"desc": "Pinchos de pierna de cordero marinada con verduras, al horno.",
+"family": "cordero"
+},
+{
+"slug": "estofado-de-cordero-con-alcachofas-y-guisantes",
+"title": "Estofado de cordero con alcachofas y guisantes",
+"desc": "Guiso de primavera con alcachofas y guisantes.",
+"family": "cordero"
+},
+{
+"slug": "cordero-con-cuscus-integral-y-verduras",
+"title": "Cordero con cuscús integral y verduras",
+"desc": "Cordero especiado con verduras asadas sobre cuscús integral.",
+"family": "cordero"
+},
+{
+"slug": "lentejas-con-cordero-y-verduras",
+"title": "Lentejas con cordero y verduras",
+"desc": "Lentejas de cuchara con cordero tierno, zanahoria y pimiento.",
+"family": "cordero"
+},
+{
+"slug": "ensalada-templada-de-cordero-garbanzos-y-espinacas",
+"title": "Ensalada templada de cordero, garbanzos y espinacas",
+"desc": "Cordero salteado con comino sobre espinacas, garbanzos y yogur.",
+"family": "cordero"
+},
+{
+"slug": "cabrito-asado-al-horno-con-patatas",
+"title": "Cabrito asado al horno con patatas",
+"desc": "Cabrito asado a baja temperatura con patatas, ajo y tomillo.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-al-ajillo",
+"title": "Cabrito al ajillo",
+"desc": "Cabrito frito despacio con muchos ajos y un toque de vinagre.",
+"family": "cabrito"
+},
+{
+"slug": "caldereta-de-cabrito",
+"title": "Caldereta de cabrito",
+"desc": "Guiso de pastores con pimentón de la Vera y pimiento.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-en-salsa-de-almendras",
+"title": "Cabrito en salsa de almendras",
+"desc": "Cabrito guisado en una salsa ligada con almendra, ajo y azafrán.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-con-ajos-y-pimientos-del-piquillo",
+"title": "Cabrito con ajos y pimientos del piquillo",
+"desc": "Cabrito salteado con ajos tiernos y piquillos, receta de sartén.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-estofado-con-setas",
+"title": "Cabrito estofado con setas",
+"desc": "Estofado otoñal de cabrito con setas de temporada.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-guisado-con-patatas",
+"title": "Cabrito guisado con patatas",
+"desc": "Guiso de cuchara de cabrito con patatas cascadas y pimentón.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-a-las-hierbas-con-verduras-asadas",
+"title": "Cabrito a las hierbas con verduras asadas",
+"desc": "Cabrito al horno con romero y tomillo sobre calabacín, pimiento y cebolla.",
+"family": "cabrito"
+},
+{
+"slug": "arroz-meloso-con-cabrito-y-verduras",
+"title": "Arroz meloso con cabrito y verduras",
+"desc": "Arroz de cazuela con cabrito, alcachofa y judías verdes.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-al-limon-con-alcachofas",
+"title": "Cabrito al limón con alcachofas",
+"desc": "Cabrito en cazuela con limón, ajo y corazones de alcachofa.",
+"family": "cabrito"
+},
+{
+"slug": "curry-suave-de-cabrito-con-arroz-basmati-integral",
+"title": "Curry suave de cabrito con arroz basmati integral",
+"desc": "Cabrito guisado en salsa de tomate y especias con arroz integral.",
+"family": "cabrito"
+},
+{
+"slug": "cabrito-con-garbanzos-y-espinacas",
+"title": "Cabrito con garbanzos y espinacas",
+"desc": "Guiso de cabrito con garbanzos; las espinacas se añaden al final.",
+"family": "cabrito"
+},
+{
+"slug": "carrilleras-de-ternera-guisadas-con-verduras",
+"title": "Carrilleras de ternera guisadas con verduras",
+"desc": "Carrilleras melosas que se deshacen con el tenedor.",
+"family": "ternera"
+},
+{
+"slug": "carrilleras-de-ternera-con-pure-de-boniato",
+"title": "Carrilleras de ternera con puré de boniato",
+"desc": "Carrilleras estofadas sobre un puré suave de boniato.",
+"family": "ternera"
+},
+{
+"slug": "morcillo-de-ternera-guisado-con-zanahorias",
+"title": "Morcillo de ternera guisado con zanahorias",
+"desc": "El corte más gelatinoso, guisado despacio con zanahorias.",
+"family": "ternera"
+},
+{
+"slug": "morcillo-de-ternera-al-estilo-ossobuco",
+"title": "Morcillo de ternera al estilo ossobuco",
+"desc": "Rodajas de morcillo con hueso guisadas en tomate, con gremolata de limón.",
+"family": "ternera"
+},
+{
+"slug": "rabo-de-ternera-estofado",
+"title": "Rabo de ternera estofado",
+"desc": "Guiso cordobés de rabo con verduras, cocinado durante horas.",
+"family": "ternera"
+},
+{
+"slug": "ternera-guisada-con-patatas",
+"title": "Ternera guisada con patatas",
+"desc": "El guiso de la abuela: ternera y patatas en su salsa.",
+"family": "ternera"
+},
+{
+"slug": "estofado-de-ternera-con-guisantes-y-zanahoria",
+"title": "Estofado de ternera con guisantes y zanahoria",
+"desc": "Estofado clásico con guisantes y zanahoria.",
+"family": "ternera"
+},
+{
+"slug": "fricando-de-ternera-con-setas",
+"title": "Fricandó de ternera con setas",
+"desc": "Guiso catalán de ternera y setas con picada de almendra.",
+"family": "ternera"
+},
+{
+"slug": "goulash-de-ternera-con-pimenton",
+"title": "Goulash de ternera con pimentón",
+"desc": "Guiso húngaro de ternera con mucho pimentón, pimiento y comino.",
+"family": "ternera"
+},
+{
+"slug": "solomillo-de-ternera-con-pimientos-del-piquillo",
+"title": "Solomillo de ternera con pimientos del piquillo",
+"desc": "Medallones de solomillo a la plancha con piquillos confitados.",
+"family": "ternera"
+},
+{
+"slug": "solomillo-de-ternera-con-salsa-de-setas",
+"title": "Solomillo de ternera con salsa de setas",
+"desc": "Solomillo a la plancha con setas salteadas en una salsa ligera.",
+"family": "ternera"
+},
+{
+"slug": "brochetas-de-solomillo-de-ternera-en-freidora-de-aire",
+"title": "Brochetas de solomillo de ternera en freidora de aire",
+"desc": "Pinchos de solomillo con champiñón, pimiento y cebolla en la airfryer.",
+"family": "ternera"
+},
+{
+"slug": "entrecot-a-la-plancha-con-ensalada-y-patatas-asadas",
+"title": "Entrecot a la plancha con ensalada y patatas asadas",
+"desc": "Entrecot jugoso con patatas al horno y ensalada de tomate.",
+"family": "ternera"
+},
+{
+"slug": "tagliata-de-ternera-con-rucula-y-parmesano",
+"title": "Tagliata de ternera con rúcula y parmesano",
+"desc": "Entrecot en lonchas finas sobre rúcula, tomate cherry y lascas de parmesano.",
+"family": "ternera"
+},
+{
+"slug": "ensalada-templada-de-ternera-con-aguacate",
+"title": "Ensalada templada de ternera con aguacate",
+"desc": "Tiras de solomillo salteadas sobre lechuga, aguacate y tomate.",
+"family": "ternera"
+},
+{
+"slug": "fajitas-de-ternera-con-pimientos-y-cebolla",
+"title": "Fajitas de ternera con pimientos y cebolla",
+"desc": "Tiras de ternera con pimientos en tortillas de maíz y guacamole rápido.",
+"family": "ternera"
+},
+{
+"slug": "chili-de-ternera-con-alubias-rojas",
+"title": "Chili de ternera con alubias rojas",
+"desc": "Chili casero de carne picada con alubias, tomate y especias.",
+"family": "ternera"
+},
+{
+"slug": "berenjenas-rellenas-de-ternera",
+"title": "Berenjenas rellenas de ternera",
+"desc": "Berenjenas asadas rellenas de su pulpa con ternera y tomate, gratinadas.",
+"family": "ternera"
+},
+{
+"slug": "pimientos-rellenos-de-ternera-y-arroz-integral",
+"title": "Pimientos rellenos de ternera y arroz integral",
+"desc": "Pimientos rojos asados rellenos de ternera, arroz integral y verduras.",
+"family": "ternera"
+},
+{
+"slug": "hamburguesa-de-ternera-casera-con-pan-integral",
+"title": "Hamburguesa de ternera casera con pan integral",
+"desc": "Hamburguesa 100 % carne con tomate, lechuga y cebolla, sin salsas industriales.",
+"family": "ternera"
+},
+{
+"slug": "pasta-integral-a-la-bolonesa-de-ternera",
+"title": "Pasta integral a la boloñesa de ternera",
+"desc": "Boloñesa casera cocinada despacio con zanahoria y apio.",
+"family": "ternera"
+},
+{
+"slug": "puchero-de-ternera-y-garbanzos",
+"title": "Puchero de ternera y garbanzos",
+"desc": "Cocido sencillo de morcillo, garbanzos y verduras, con su caldo de primero.",
+"family": "ternera"
+},
+{
+"slug": "ternera-en-salsa-de-almendras",
+"title": "Ternera en salsa de almendras",
+"desc": "Ternera guisada con una salsa de almendra, ajo y azafrán.",
+"family": "ternera"
+}
+]

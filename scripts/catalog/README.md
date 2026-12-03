@@ -11,7 +11,7 @@ Scripts en Python que generan el SQL del catálogo oficial de recetas.
 - `fam_desserts.py`, `build5.py`: lote 5, postres sin azúcar añadido y 3 ingredientes nuevos (`out/catalog_5_*.sql`).
 - `fam_gulas.py`, `build6.py`: lote 6, recetas con gulas (marcadas como ultraprocesado, con alternativa real en el consejo) y 2 ingredientes nuevos (`out/catalog_6_*.sql`).
 - `fam_meat.py`, `build7.py`: lote 7, 53 recetas de cordero, cabrito y ternera y 13 ingredientes nuevos (cortes de carne y caldo de carne casero, `out/catalog_7_*.sql`). La carne roja queda limitada en la dieta mediterránea.
-- `fam_meat2.py`, `build8.py`: lote 8, 72 recetas de las carnes que faltaban (pollo con hueso, conejo, cerdo ibérico, pato, codorniz, pintada, caza, vísceras, ternera picada y embutidos) y 24 ingredientes nuevos (`out/catalog_8_*.sql`). Chorizo, morcilla y lacón son procesado aceptable (amarillo).
+- `fam_meat2.py`, `build8.py`: lote 8, 72 recetas de las carnes que faltaban (pollo con hueso, conejo, cerdo ibérico, pato, codorniz, pintada, caza, vísceras, ternera picada y embutidos) y 24 ingredientes nuevos (`out/catalog_8_*.sql`). Chorizo, morcilla y lacón son procesado aceptable (amarillo). Las 3 últimas fotos se añadieron tras recargar créditos (`20261203052500_recipe_images_8b_restore.sql`), que además vuelve a publicar la receta de alubias con lacón.
 - `build3.py`: elige un número fijo de recetas por familia (semilla fija, así que siempre sale lo mismo)
   y escribe `out/catalog_3_ingredients.sql`, `out/catalog_3_NN.sql` (250 recetas por fichero) y
   `out/manifest.json` (para generar las fotos).

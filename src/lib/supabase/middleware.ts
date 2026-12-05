@@ -26,10 +26,10 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  // Refresca el token si ha caducado. No poner código entre createServerClient y getUser().
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Refresca el token si ha caducado. No poner código entre createServerClient y getClaims().
+  // getClaims() valida el JWT en local (clave ES256 del proyecto), sin ir a Auth en cada petición.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims ?? null;
 
   const isProtected = PROTECTED_PREFIXES.some((prefix) =>
     request.nextUrl.pathname.startsWith(prefix),

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Camera, ChevronRight, CircleAlert } from "lucide-react";
@@ -63,11 +64,8 @@ export default async function PhotoRecipePage() {
                       href={`/recetas/${recipe.slug}`}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-accent"
                     >
-                      <div className="size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
-                        {image && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={image} alt="" className="size-full object-cover" />
-                        )}
+                      <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
+                        {image && <Image src={image} alt="" fill sizes="48px" quality={70} className="object-cover" />}
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-medium">{recipe.title}</p>

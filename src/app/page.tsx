@@ -98,9 +98,9 @@ export default async function HomePage() {
         </p>
       ) : recipes && recipes.length > 0 ? (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {recipes.map((recipe) => (
+          {recipes.map((recipe, i) => (
             <li key={recipe.slug}>
-              <RecipeCard recipe={recipe} />
+              <RecipeCard recipe={recipe} priority={i < 3} />
             </li>
           ))}
         </ul>

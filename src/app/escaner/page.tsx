@@ -4,7 +4,7 @@ import { History, Info } from "lucide-react";
 
 import { BarcodeScanner } from "@/components/barcode-scanner";
 import { ProductThumb, ScoreBadge } from "@/components/product-score";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUserId } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Escáner de productos",
@@ -15,9 +15,7 @@ const dateFormat = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "sh
 
 export default async function ScannerPage() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUserId();
 
   let history: {
     barcode: string;

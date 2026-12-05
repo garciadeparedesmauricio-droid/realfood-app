@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Clock, Euro, Users, UtensilsCrossed } from "lucide-react";
 
@@ -30,7 +31,7 @@ export function recipeImageUrl(imagePath: string | null) {
   return `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/recipe-images/${imagePath}`;
 }
 
-export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
+export function RecipeCard({ recipe, priority = false }: { recipe: RecipeCardData; priority?: boolean }) {
   const image = recipeImageUrl(recipe.image_path);
 
   return (
@@ -38,8 +39,15 @@ export function RecipeCard({ recipe }: { recipe: RecipeCardData }) {
       <Card className="h-full overflow-hidden transition-shadow group-hover:shadow-md group-focus-visible:ring-[3px] group-focus-visible:ring-ring/50">
         <div className="relative aspect-[4/3] bg-muted">
           {image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt="" className="size-full object-cover" loading="lazy" />
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
+              quality={70}
+              priority={priority}
+              className="object-cover"
+            />
           ) : (
             <div className="flex size-full items-center justify-center text-muted-foreground">
               <UtensilsCrossed className="size-10" aria-hidden />

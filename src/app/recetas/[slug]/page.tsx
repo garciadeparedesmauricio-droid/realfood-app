@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 import { Camera, ChefHat, Clock, Euro, Minus, Plus, Trash2 } from "lucide-react";
 
 import { deleteOwnRecipe } from "@/app/receta-con-fotos/actions";
@@ -12,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { mostSpecificDiets } from "@/lib/diets";
 import { DIFFICULTY, MEAL_TYPE, UNIT } from "@/lib/labels";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUserId } from "@/lib/supabase/server";
 import { cn, formatEuro, formatMinutes, formatNumber } from "@/lib/utils";
 import { addDays, formatWeekRange, isoDayOfWeek, mondayOf, todayIso } from "@/lib/week";
 
@@ -24,7 +26,8 @@ type Step = { step: number; text: string; minutes?: number };
 const MIN_SERVINGS = 1;
 const MAX_SERVINGS = 24;
 
-async function getRecipe(slug: string) {
+// Memorizada por petición: generateMetadata y la página comparten la consulta.
+const getRecipe = cache(async (slug: string) => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("recipes")
@@ -34,7 +37,7 @@ async function getRecipe(slug: string) {
     .eq("slug", slug)
     .maybeSingle();
   return { supabase, recipe: data };
-}
+});
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
@@ -61,7 +64,7 @@ export default async function RecipePage({
     ? Math.min(MAX_SERVINGS, Math.max(MIN_SERVINGS, requested))
     : recipe.servings;
 
-  const [{ data: ingredients }, { data: allergens }, { data: userData }, dietCodes, { data: dietList }] = await Promise.all([
+  const [{ data: ingredients }, { data: allergens }, userId, dietCodes, { data: dietList }] = await Promise.all([
     supabase.rpc("get_scaled_recipe_ingredients", {
       p_recipe_id: recipe.id,
       p_servings: servings,
@@ -70,7 +73,7 @@ export default async function RecipePage({
       .from("recipe_allergens")
       .select("allergens(code, name_es)")
       .eq("recipe_id", recipe.id),
-    supabase.auth.getUser(),
+    getCurrentUserId(),
     // diet_codes es una columna calculada (función de la BD): dietas marcadas
     // por el editor y las que se deducen de ingredientes y macros.
     supabase
@@ -98,14 +101,15 @@ export default async function RecipePage({
   const equipment = recipe.recipe_equipment.map((e) => e.kitchen_equipment).filter(Boolean);
   const allergenNames = (allergens ?? []).map((a) => a.allergens?.name_es).filter(Boolean);
 
-  const isOwn = !!userData.user && recipe.author_id === userData.user.id;
+  const isOwn = !!userId && recipe.author_id === userId;
   const servingsHref = (n: number) => `/recetas/${recipe.slug}?raciones=${n}`;
 
   return (
     <article className="mx-auto max-w-2xl space-y-6">
       {image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="aspect-[16/10] w-full rounded-xl object-cover" />
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted">
+          <Image src={image} alt="" fill priority sizes="(min-width: 672px) 672px, 100vw" quality={70} className="object-cover" />
+        </div>
       )}
 
       <header className="space-y-3">
@@ -166,7 +170,7 @@ export default async function RecipePage({
         </p>
       </section>
 
-      {userData.user ? (
+      {userId ? (
         <AddToPlanForm
           recipeId={recipe.id}
           servings={servings}

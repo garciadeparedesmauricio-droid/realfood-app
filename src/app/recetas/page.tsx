@@ -14,7 +14,7 @@ import {
   toSearchArgs,
   type RecipeFilters as Filters,
 } from "@/lib/recipe-search";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getCurrentUserId } from "@/lib/supabase/server";
 import { cn, formatEuro } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -61,15 +61,15 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
   const filters = parseRecipeFilters(await searchParams);
   const supabase = await createClient();
 
-  const [{ data: userData }, results, diets, allergens, equipment] = await Promise.all([
-    supabase.auth.getUser(),
+  const [userId, results, diets, allergens, equipment] = await Promise.all([
+    getCurrentUserId(),
     supabase.rpc("search_recipes", toSearchArgs(filters)),
     supabase.from("diets").select("code, name_es, description_es").order("sort_order"),
     supabase.from("allergens").select("code, name_es").order("sort_order"),
     supabase.from("kitchen_equipment").select("code, name_es").order("sort_order"),
   ]);
 
-  const isLoggedIn = Boolean(userData.user);
+  const isLoggedIn = Boolean(userId);
   const recipes = results.data ?? [];
   const total = recipes[0]?.total_count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -144,9 +144,9 @@ export default async function RecipesSearchPage({ searchParams }: PageProps) {
             {total === 1 ? "1 receta" : `${total} recetas`}
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {recipes.map((recipe) => (
+            {recipes.map((recipe, i) => (
               <li key={recipe.id}>
-                <RecipeCard recipe={recipe} />
+                <RecipeCard recipe={recipe} priority={i < 3} />
               </li>
             ))}
           </ul>

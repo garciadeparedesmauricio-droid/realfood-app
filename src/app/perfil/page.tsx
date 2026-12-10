@@ -138,6 +138,13 @@ export default async function ProfilePage() {
           equipment: (myEquipment.data ?? []).map((e) => e.equipment_code),
         }}
       />
+
+      <p className="border-t pt-4 text-sm text-muted-foreground">
+        ¿Quieres irte?{" "}
+        <Link href="/eliminar-cuenta" className="text-destructive underline">
+          Eliminar mi cuenta y mis datos
+        </Link>
+      </p>
     </div>
   );
 }

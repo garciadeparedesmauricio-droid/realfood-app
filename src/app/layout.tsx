@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
+import Link from "next/link";
+
+import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -12,6 +15,13 @@ export const metadata: Metadata = {
     "Recetas saludables de comida real, planificación nutricional semanal y lista de la compra inteligente.",
   applicationName: "Realfood",
   appleWebApp: { capable: true, title: "Realfood", statusBarStyle: "default" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
@@ -29,6 +39,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh">
         <SiteHeader />
         <main className="mx-auto max-w-5xl px-4 py-6">{children}</main>
+        <footer className="mx-auto flex max-w-5xl flex-wrap gap-x-4 gap-y-1 px-4 pb-8 pt-2 text-xs text-muted-foreground">
+          <Link href="/privacidad" className="hover:underline">
+            Privacidad
+          </Link>
+          <Link href="/eliminar-cuenta" className="hover:underline">
+            Eliminar cuenta
+          </Link>
+        </footer>
+        <ServiceWorkerRegister />
       </body>
     </html>
   );

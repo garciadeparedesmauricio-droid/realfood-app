@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.realfood_app.twa",
+      "sha256_cert_fingerprints": [
+        "4C:C6:CE:EC:80:88:55:F7:D3:69:ED:C4:4F:4E:1A:1D:E7:92:8E:E9:13:35:63:AA:C3:87:4F:A7:D1:4C:70:72"
+      ]
+    }
+  }
+]

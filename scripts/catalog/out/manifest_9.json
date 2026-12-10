@@ -1,0 +1,359 @@
+[
+{
+"slug": "pipirrana-jiennense",
+"title": "Pipirrana jiennense",
+"desc": "Ensalada fresca de Jaén con tomate, pimiento, huevo duro y bonito, aliñada con AOVE.",
+"family": "regional",
+"region": "andalucia"
+},
+{
+"slug": "huevos-a-la-flamenca",
+"title": "Huevos a la flamenca",
+"desc": "Huevos al horno sobre sofrito de tomate con guisantes, espárragos y jamón, como en Sevilla.",
+"family": "regional",
+"region": "andalucia"
+},
+{
+"slug": "remojon-granadino",
+"title": "Remojón granadino",
+"desc": "Ensalada de invierno de Granada con naranja, bacalao, cebolleta, aceitunas y huevo duro.",
+"family": "regional",
+"region": "andalucia"
+},
+{
+"slug": "borrajas-con-patatas",
+"title": "Borrajas con patatas",
+"desc": "La verdura más aragonesa, cocida con patata y aliñada con ajos dorados en AOVE.",
+"family": "regional",
+"region": "aragon"
+},
+{
+"slug": "cardo-con-almendras",
+"title": "Cardo con almendras",
+"desc": "El cardo de Navidad en salsa de almendra y ajo, ligada sin harina.",
+"family": "regional",
+"region": "aragon"
+},
+{
+"slug": "huevos-al-salmorejo-aragones",
+"title": "Huevos al salmorejo aragonés",
+"desc": "Huevos escalfados en salsa de pan, ajo y perejil con espárragos y un poco de lomo, plato de Pascua en Aragón.",
+"family": "regional",
+"region": "aragon"
+},
+{
+"slug": "fabada-asturiana",
+"title": "Fabada asturiana",
+"desc": "El guiso de fabes con su compango, a fuego lento y sin remover, como lo hacía la güela.",
+"family": "regional",
+"region": "asturias"
+},
+{
+"slug": "fabes-con-almejas",
+"title": "Fabes con almejas",
+"desc": "Fabes melosas guisadas con almejas, ajo y perejil.",
+"family": "regional",
+"region": "asturias"
+},
+{
+"slug": "pote-asturiano",
+"title": "Pote asturiano",
+"desc": "Potaje de fabes con berza y patata, el pote de cada día en los caseríos asturianos.",
+"family": "regional",
+"region": "asturias"
+},
+{
+"slug": "tumbet-mallorquin",
+"title": "Tumbet mallorquín",
+"desc": "Capas de patata, berenjena y pimiento rojo asados con salsa de tomate casera.",
+"family": "regional",
+"region": "baleares"
+},
+{
+"slug": "sopes-mallorquines",
+"title": "Sopes mallorquines",
+"desc": "Sopa espesa de verduras de temporada sobre finas rebanadas de pan moreno.",
+"family": "regional",
+"region": "baleares"
+},
+{
+"slug": "coca-de-trempo",
+"title": "Coca de trempó",
+"desc": "Coca crujiente de harina integral y AOVE cubierta de pimiento, tomate y cebolla.",
+"family": "regional",
+"region": "baleares"
+},
+{
+"slug": "papas-arrugadas-con-mojo-picon",
+"title": "Papas arrugadas con mojo picón",
+"desc": "Papas cocidas con su piel en agua muy salada, con mojo rojo de pimienta y comino.",
+"family": "regional",
+"region": "canarias"
+},
+{
+"slug": "potaje-de-berros",
+"title": "Potaje de berros",
+"desc": "Potaje canario de berros con alubias, papa, calabaza y millo, con gofio al lado.",
+"family": "regional",
+"region": "canarias"
+},
+{
+"slug": "sancocho-canario",
+"title": "Sancocho canario",
+"desc": "Pescado salado con papas y batata, acompañado de mojo y pella de gofio.",
+"family": "regional",
+"region": "canarias"
+},
+{
+"slug": "cocido-montanes",
+"title": "Cocido montañés",
+"desc": "Alubias blancas y berza guisadas con su compango, el cocido de la montaña cántabra.",
+"family": "regional",
+"region": "cantabria"
+},
+{
+"slug": "caricos-montaneses",
+"title": "Caricos montañeses",
+"desc": "Alubias rojas estofadas con verduras y un toque de chorizo.",
+"family": "regional",
+"region": "cantabria"
+},
+{
+"slug": "bonito-con-tomate",
+"title": "Bonito con tomate",
+"desc": "Tacos de bonito del Cantábrico guisados en salsa de tomate casera con pimiento.",
+"family": "regional",
+"region": "cantabria"
+},
+{
+"slug": "asadillo-manchego",
+"title": "Asadillo manchego",
+"desc": "Pimientos rojos asados con tomate, ajo y comino, para comer templado con pan.",
+"family": "regional",
+"region": "castilla-la-mancha"
+},
+{
+"slug": "tiznao-manchego",
+"title": "Tiznao manchego",
+"desc": "Bacalao con pimientos secos, cebolla y patata asados a la brasa y guisados después.",
+"family": "regional",
+"region": "castilla-la-mancha"
+},
+{
+"slug": "gachas-manchegas",
+"title": "Gachas manchegas",
+"desc": "Gachas de harina de almortas con ajo y pimentón, para mojar con pan, como en las noches de invierno.",
+"family": "regional",
+"region": "castilla-la-mancha"
+},
+{
+"slug": "judiones-de-la-granja",
+"title": "Judiones de La Granja",
+"desc": "Judiones de Segovia guisados despacio con su compango y verduras.",
+"family": "regional",
+"region": "castilla-y-leon"
+},
+{
+"slug": "patatas-revolconas",
+"title": "Patatas revolconas",
+"desc": "Puré rústico de patata con ajo, pimentón de la Vera y AOVE, de Ávila y Salamanca.",
+"family": "regional",
+"region": "castilla-y-leon"
+},
+{
+"slug": "pimientos-asados-del-bierzo",
+"title": "Pimientos asados del Bierzo",
+"desc": "Pimientos asados al horno, pelados y aliñados con ajo y AOVE.",
+"family": "regional",
+"region": "castilla-y-leon"
+},
+{
+"slug": "escalivada",
+"title": "Escalivada",
+"desc": "Berenjena, pimiento rojo y cebolla asados a fuego lento y aliñados con AOVE.",
+"family": "regional",
+"region": "cataluna"
+},
+{
+"slug": "trinxat-de-la-cerdanya",
+"title": "Trinxat de la Cerdanya",
+"desc": "Torta de col y patata machacadas y doradas en la sartén con un poco de jamón.",
+"family": "regional",
+"region": "cataluna"
+},
+{
+"slug": "escudella-i-carn-d-olla",
+"title": "Escudella i carn d'olla",
+"desc": "El cocido catalán: caldo con pasta, garbanzos, verduras y carnes de la olla.",
+"family": "regional",
+"region": "cataluna"
+},
+{
+"slug": "arroz-al-horno",
+"title": "Arroz al horno",
+"desc": "Arroz en cazuela de barro con garbanzos, costilla, morcilla, patata y tomate.",
+"family": "regional",
+"region": "comunidad-valenciana"
+},
+{
+"slug": "esgarraet",
+"title": "Esgarraet",
+"desc": "Ensalada valenciana de pimiento rojo asado y bacalao desmigado con ajo y AOVE.",
+"family": "regional",
+"region": "comunidad-valenciana"
+},
+{
+"slug": "all-i-pebre-de-anguila",
+"title": "All i pebre de anguila",
+"desc": "Guiso de la Albufera con anguila y patata en salsa de ajo, pimentón y almendra.",
+"family": "regional",
+"region": "comunidad-valenciana"
+},
+{
+"slug": "migas-extremenas",
+"title": "Migas extremeñas",
+"desc": "Migas de pan del día anterior con ajos, pimiento y un toque de chorizo, como las de los pastores.",
+"family": "regional",
+"region": "extremadura"
+},
+{
+"slug": "zorongollo-extremeno",
+"title": "Zorongollo extremeño",
+"desc": "Ensalada de pimientos asados con tomate, ajo y un poco de vinagre.",
+"family": "regional",
+"region": "extremadura"
+},
+{
+"slug": "frite-extremeno",
+"title": "Frite extremeño",
+"desc": "Cordero frito despacio con ajo, pimentón de la Vera y laurel, el guiso de los pastores.",
+"family": "regional",
+"region": "extremadura"
+},
+{
+"slug": "pulpo-a-feira-con-cachelos",
+"title": "Pulpo á feira con cachelos",
+"desc": "Pulpo cortado con tijera sobre cachelos, con pimentón, sal gruesa y AOVE.",
+"family": "regional",
+"region": "galicia"
+},
+{
+"slug": "caldo-gallego",
+"title": "Caldo gallego",
+"desc": "Caldo de grelos, alubias y patata con lacón, el de cada invierno en Galicia.",
+"family": "regional",
+"region": "galicia"
+},
+{
+"slug": "merluza-a-la-gallega",
+"title": "Merluza a la gallega",
+"desc": "Merluza cocida con patata y cebolla y regada con ajada de ajo y pimentón.",
+"family": "regional",
+"region": "galicia"
+},
+{
+"slug": "cocido-madrileno",
+"title": "Cocido madrileño",
+"desc": "Garbanzos con verduras, carnes y una sopa de fideos: el cocido completo en tres vuelcos.",
+"family": "regional",
+"region": "madrid"
+},
+{
+"slug": "besugo-a-la-madrilena",
+"title": "Besugo a la madrileña",
+"desc": "Besugo al horno con patatas panaderas, limón y un refrito de ajo y perejil.",
+"family": "regional",
+"region": "madrid"
+},
+{
+"slug": "huevos-estrellados-con-patatas-al-horno",
+"title": "Huevos estrellados con patatas al horno",
+"desc": "Patatas doradas al horno con huevos rotos por encima y un poco de jamón.",
+"family": "regional",
+"region": "madrid"
+},
+{
+"slug": "zarangollo-murciano",
+"title": "Zarangollo murciano",
+"desc": "Calabacín y cebolla pochados despacio en AOVE y cuajados con huevo.",
+"family": "regional",
+"region": "murcia"
+},
+{
+"slug": "michirones",
+"title": "Michirones",
+"desc": "Habas secas guisadas con pimentón, guindilla, laurel y un poco de chorizo, la tapa murciana por excelencia.",
+"family": "regional",
+"region": "murcia"
+},
+{
+"slug": "ensalada-murciana",
+"title": "Ensalada murciana",
+"desc": "Tomate, bonito, cebolleta, huevo duro y aceitunas negras con mucho AOVE.",
+"family": "regional",
+"region": "murcia"
+},
+{
+"slug": "menestra-de-verduras-navarra",
+"title": "Menestra de verduras navarra",
+"desc": "Alcachofas, espárragos, guisantes, judías verdes y acelgas cocidas por separado y rehogadas con jamón.",
+"family": "regional",
+"region": "navarra"
+},
+{
+"slug": "bacalao-al-ajoarriero",
+"title": "Bacalao al ajoarriero",
+"desc": "Bacalao desmigado con pimientos, tomate, cebolla y ajo, al estilo de los arrieros.",
+"family": "regional",
+"region": "navarra"
+},
+{
+"slug": "cogollos-de-tudela-con-ajos",
+"title": "Cogollos de Tudela con ajos",
+"desc": "Cogollos de la Ribera aliñados con un refrito de ajos dorados en AOVE.",
+"family": "regional",
+"region": "navarra"
+},
+{
+"slug": "marmitako-de-bonito",
+"title": "Marmitako de bonito",
+"desc": "Guiso marinero de patata y bonito con pimiento choricero, de los barcos del Cantábrico.",
+"family": "regional",
+"region": "pais-vasco"
+},
+{
+"slug": "porrusalda",
+"title": "Porrusalda",
+"desc": "Sopa de puerros, patata y zanahoria, sencilla y reconfortante.",
+"family": "regional",
+"region": "pais-vasco"
+},
+{
+"slug": "bacalao-al-pil-pil",
+"title": "Bacalao al pil-pil",
+"desc": "Lomos de bacalao confitados en AOVE con ajo y guindilla, ligados con su propia gelatina.",
+"family": "regional",
+"region": "pais-vasco"
+},
+{
+"slug": "caparrones",
+"title": "Caparrones",
+"desc": "Alubias rojas de Anguiano guisadas con verduras y chorizo.",
+"family": "regional",
+"region": "la-rioja"
+},
+{
+"slug": "bacalao-a-la-riojana",
+"title": "Bacalao a la riojana",
+"desc": "Bacalao en salsa de tomate y pimiento choricero con pimientos del piquillo.",
+"family": "regional",
+"region": "la-rioja"
+},
+{
+"slug": "pochas-a-la-riojana",
+"title": "Pochas a la riojana",
+"desc": "Alubias blancas frescas guisadas con verduras de la huerta y un poco de chorizo.",
+"family": "regional",
+"region": "la-rioja"
+}
+]

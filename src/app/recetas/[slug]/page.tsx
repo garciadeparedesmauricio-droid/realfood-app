@@ -32,7 +32,7 @@ const getRecipe = cache(async (slug: string) => {
   const { data } = await supabase
     .from("recipes")
     .select(
-      "id, author_id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, recipe_equipment(kitchen_equipment(code, name_es))",
+      "id, author_id, slug, title, description, steps, tips_es, image_path, prep_minutes, cook_minutes, total_minutes, servings, difficulty, meal_types, kcal_per_serving, protein_per_serving, carbs_per_serving, fat_per_serving, fiber_per_serving, cost_per_serving, processing_level, is_vegan, is_vegetarian, region_code, regions(name_es), recipe_equipment(kitchen_equipment(code, name_es))",
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -121,6 +121,11 @@ export default async function RecipePage({
             </Badge>
           )}
           <ProcessingBadge level={recipe.processing_level} />
+          {recipe.region_code && recipe.regions && (
+            <Link href={`/recetas-de-la-abuela?region=${recipe.region_code}`}>
+              <Badge variant="outline">Receta de la abuela · {recipe.regions.name_es}</Badge>
+            </Link>
+          )}
           {diets.map((d) => (
             <Link key={d.code} href={`/recetas?dieta=${d.code}`} title={d.description_es ?? undefined}>
               <Badge variant={d.code === "vegan" || d.code === "vegetarian" ? "secondary" : "outline"}>

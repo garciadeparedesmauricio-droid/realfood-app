@@ -184,6 +184,91 @@ export type Database = {
           { foreignKeyName: "water_logs_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
         ]
       }
+      food_photo_analyses: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          error_message: string | null
+          id: string
+          input_tokens: number | null
+          model: string | null
+          output_tokens: number | null
+          photo_path: string | null
+          profile_id: string
+          result: Json | null
+          status: string
+        }
+        Insert: { id?: string; photo_path?: string | null; description?: string | null }
+        Update: {
+          status?: string
+          result?: Json | null
+          error_message?: string | null
+          model?: string | null
+          input_tokens?: number | null
+          output_tokens?: number | null
+          completed_at?: string | null
+        }
+        Relationships: [
+          { foreignKeyName: "food_photo_analyses_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+        ]
+      }
+      food_log_entries: {
+        Row: {
+          analysis_id: string | null
+          carbs_g: number
+          created_at: string
+          description: string | null
+          fat_g: number
+          fiber_g: number | null
+          id: string
+          is_edited: boolean
+          kcal: number
+          log_date: string
+          meal: Database["public"]["Enums"]["food_log_meal"]
+          photo_path: string | null
+          processing_level: Database["public"]["Enums"]["processing_level"] | null
+          profile_id: string
+          protein_g: number
+          source: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          log_date?: string
+          meal: Database["public"]["Enums"]["food_log_meal"]
+          title: string
+          description?: string | null
+          photo_path?: string | null
+          kcal: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          processing_level?: Database["public"]["Enums"]["processing_level"] | null
+          source?: string
+          is_edited?: boolean
+          analysis_id?: string | null
+        }
+        Update: {
+          log_date?: string
+          meal?: Database["public"]["Enums"]["food_log_meal"]
+          title?: string
+          description?: string | null
+          kcal?: number
+          protein_g?: number
+          carbs_g?: number
+          fat_g?: number
+          fiber_g?: number | null
+          processing_level?: Database["public"]["Enums"]["processing_level"] | null
+          is_edited?: boolean
+        }
+        Relationships: [
+          { foreignKeyName: "food_log_entries_profile_id_fkey"; columns: ["profile_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "food_log_entries_analysis_id_fkey"; columns: ["analysis_id"]; isOneToOne: false; referencedRelation: "food_photo_analyses"; referencedColumns: ["id"] },
+        ]
+      }
       meal_plans: {
         Row: { created_at: string; id: string; notes_es: string | null; profile_id: string; updated_at: string; week_start: string }
         Insert: { created_at?: string; id?: string; notes_es?: string | null; profile_id?: string; updated_at?: string; week_start: string }
@@ -612,6 +697,17 @@ export type Database = {
         Args: { p_date: string; p_ml: number }
         Returns: number
       }
+      get_my_food_log_totals: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          day: string
+          entries: number
+          kcal: number
+          protein_g: number
+          carbs_g: number
+          fat_g: number
+        }[]
+      }
       get_my_daily_log: {
         Args: { p_from: string; p_to: string }
         Returns: {
@@ -718,6 +814,7 @@ export type Database = {
       activity_level: "sedentary" | "light" | "moderate" | "active" | "very_active"
       biological_sex: "male" | "female"
       meal_type: "breakfast" | "lunch" | "snack" | "dinner"
+      food_log_meal: "breakfast" | "lunch" | "dinner" | "extra"
       measure_unit: "g" | "kg" | "ml" | "l" | "unit" | "tbsp" | "tsp" | "pinch"
       nutrition_goal: "fat_loss" | "maintenance" | "muscle_gain"
       processing_level: "real_food" | "acceptable_processed" | "ultra_processed"

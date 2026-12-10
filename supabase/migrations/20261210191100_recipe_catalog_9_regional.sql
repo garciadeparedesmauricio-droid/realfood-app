@@ -4,7 +4,7 @@
 -- 51 recetas tradicionales (3 por comunidad) en versión de comida real y 20
 -- ingredientes nuevos. Guarda la región de cada receta en recipes.region_code
 -- y etiqueta 13 recetas tradicionales que ya estaban en el catálogo.
--- Requiere 20261210190000_recipe_regions.sql.
+-- Requiere 20261210191000_recipe_regions.sql.
 -- Se descarga de GitHub fijado al commit 544efbe y se ejecuta aquí. Es idempotente.
 -- =============================================================================
 

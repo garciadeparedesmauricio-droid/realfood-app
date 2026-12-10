@@ -5,7 +5,7 @@ Añade 20 ingredientes (legumbres secas, verduras de temporada, pescados,
 pimientos secos, gofio, almortas...), 51 recetas (3 por comunidad) y guarda la
 región de cada una en recipes.region_code. También etiqueta con su región
 algunas recetas tradicionales que ya estaban en el catálogo.
-Requiere la migración 20261210190000_recipe_regions.sql (tabla regions).
+Requiere la migración 20261210191000_recipe_regions.sql (tabla regions).
 """
 import json
 import os

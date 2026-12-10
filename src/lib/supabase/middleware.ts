@@ -5,7 +5,7 @@ import type { Database } from "@/types/database";
 import { getSupabaseEnv } from "./env";
 
 /** Rutas que exigen sesión iniciada. */
-const PROTECTED_PREFIXES = ["/perfil", "/plan", "/compra", "/seguimiento", "/receta-con-fotos"];
+const PROTECTED_PREFIXES = ["/perfil", "/plan", "/compra", "/seguimiento", "/receta-con-fotos", "/diario"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });

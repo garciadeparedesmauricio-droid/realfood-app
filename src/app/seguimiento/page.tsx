@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Droplet, Flame, Minus, Plus, Scale, X } from "lucide-react";
+import { Camera, Check, Droplet, Flame, Minus, NotebookPen, Plus, Scale, X } from "lucide-react";
 
 import { MeasurementForm } from "@/components/measurement-form";
 import { ProcessingBadge } from "@/components/processing-badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { MEAL_ORDER, MEAL_TYPE } from "@/lib/labels";
 import { createClient } from "@/lib/supabase/server";
@@ -85,6 +85,7 @@ export default async function TrackingPage() {
     { data: plan },
     { data: log },
     { data: measurements },
+    { data: foodLog },
   ] = await Promise.all([
     supabase.from("profiles").select("weight_kg").maybeSingle(),
     supabase.rpc("get_my_nutrition_targets"),
@@ -95,6 +96,7 @@ export default async function TrackingPage() {
       .select("id, measured_on, weight_kg, waist_cm")
       .gte("measured_on", addDays(today, -180))
       .order("measured_on", { ascending: true }),
+    supabase.rpc("get_my_food_log_totals", { p_from: from, p_to: today }),
   ]);
 
   const { data: todayEntries } = plan
@@ -114,7 +116,17 @@ export default async function TrackingPage() {
   const entries = [...(todayEntries ?? [])].sort(
     (a, b) => MEAL_ORDER.indexOf(a.meal_type) - MEAL_ORDER.indexOf(b.meal_type),
   );
-  const days = log ?? [];
+  // Lo apuntado en el diario de comidas (fotos) se suma a lo marcado del plan.
+  const diary = new Map((foodLog ?? []).map((f) => [f.day, f]));
+  const days = (log ?? []).map((d) => {
+    const f = diary.get(d.day);
+    return {
+      ...d,
+      diary_entries: f?.entries ?? 0,
+      eaten_kcal: Number(d.eaten_kcal) + Number(f?.kcal ?? 0),
+      eaten_protein: Number(d.eaten_protein) + Number(f?.protein_g ?? 0),
+    };
+  });
   const todayLog = days.find((d) => d.day === today);
   const eatenKcal = Number(todayLog?.eaten_kcal ?? 0);
   const eatenProtein = Number(todayLog?.eaten_protein ?? 0);
@@ -176,8 +188,18 @@ export default async function TrackingPage() {
             <p className="text-sm text-muted-foreground">
               Proteína {formatNumber(eatenProtein)}
               {targets ? ` de ${targets.protein_g}` : ""} g · Marca cada comida
-              cuando te la tomes.
+              cuando te la tomes o apúntala con una foto.
             </p>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/diario/nuevo" className={buttonVariants({ size: "sm" })}>
+                <Camera aria-hidden />
+                Apuntar con foto
+              </Link>
+              <Link href="/diario" className={buttonVariants({ size: "sm", variant: "outline" })}>
+                <NotebookPen aria-hidden />
+                Diario de comidas
+              </Link>
+            </div>
           </CardContent>
         </Card>
 
@@ -328,10 +350,18 @@ export default async function TrackingPage() {
                   </td>
                   <td className="py-1.5 pr-3">
                     {d.meals_planned ? `${d.meals_done}/${d.meals_planned}` : "—"}
+                    {d.diary_entries ? (
+                      <Link
+                        href={`/diario?fecha=${d.day}`}
+                        className="ml-1 text-xs text-primary underline-offset-4 hover:underline"
+                      >
+                        +{d.diary_entries} diario
+                      </Link>
+                    ) : null}
                   </td>
                   <td className="py-1.5 pr-3">
-                    {d.meals_done ? formatNumber(Number(d.eaten_kcal)) : "—"}
-                    {targetKcal && d.meals_done ? (
+                    {d.meals_done || d.diary_entries ? formatNumber(Number(d.eaten_kcal)) : "—"}
+                    {targetKcal && (d.meals_done || d.diary_entries) ? (
                       <span className="text-xs text-muted-foreground">
                         {" "}
                         ({Math.round((Number(d.eaten_kcal) / targetKcal) * 100)} %)

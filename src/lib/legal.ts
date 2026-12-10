@@ -4,6 +4,6 @@ export const LEGAL = {
   /** Responsable del tratamiento (persona física o empresa). */
   controllerName: "Mauricio García de Paredes",
   /** Correo de contacto para privacidad y borrado de datos. */
-  contactEmail: "PENDIENTE@ejemplo.com",
+  contactEmail: "garciadeparedes.mauricio@gmail.com",
   lastUpdated: "10 de diciembre de 2026",
 } as const;

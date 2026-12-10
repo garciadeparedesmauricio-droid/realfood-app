@@ -369,6 +369,15 @@ export type Database = {
           { foreignKeyName: "photo_recipe_scans_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
         ]
       }
+      photo_recipe_scan_recipes: {
+        Row: { position: number; recipe_id: string; scan_id: string }
+        Insert: { position?: number; recipe_id: string; scan_id: string }
+        Update: { position?: number; recipe_id?: string; scan_id?: string }
+        Relationships: [
+          { foreignKeyName: "photo_recipe_scan_recipes_recipe_id_fkey"; columns: ["recipe_id"]; isOneToOne: false; referencedRelation: "recipes"; referencedColumns: ["id"] },
+          { foreignKeyName: "photo_recipe_scan_recipes_scan_id_fkey"; columns: ["scan_id"]; isOneToOne: false; referencedRelation: "photo_recipe_scans"; referencedColumns: ["id"] },
+        ]
+      }
       product_scans: {
         Row: { id: number; product_id: string; profile_id: string; scanned_at: string }
         Insert: { id?: never; product_id: string; profile_id: string; scanned_at?: string }

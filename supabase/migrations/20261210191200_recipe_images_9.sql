@@ -1,0 +1,61 @@
+-- =============================================================================
+-- Fotos del catálogo de recetas, lote 9 (recetas de la abuela por región)
+--
+-- Enlaza las 51 fotos generadas (calidad media) con sus recetas por slug.
+-- Solo rellena recetas que aún no tienen foto.
+-- =============================================================================
+
+update public.recipes r set image_path=v.url from (values
+  ('pipirrana-jiennense','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185457_b448c85a-327f-42da-a384-52db13740f43.jpeg'),
+  ('huevos-a-la-flamenca','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185508_dde3d3d5-97bc-4cfa-944b-2972a18f5644.jpeg'),
+  ('remojon-granadino','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185503_3f9f9d7f-7893-4ec3-951e-300e01d4dd50.jpeg'),
+  ('borrajas-con-patatas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185500_ca201f0c-ced2-4a3a-9f55-4ccdc217b155.jpeg'),
+  ('cardo-con-almendras','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185459_5ee9ebb5-c1f4-4928-ad92-0f9a28be1001.jpeg'),
+  ('huevos-al-salmorejo-aragones','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185512_428d6493-777a-499a-9b79-eeb24b2876a3.jpeg'),
+  ('fabada-asturiana','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185513_e74eb39c-c354-462d-8bfc-1838464f1479.jpeg'),
+  ('fabes-con-almejas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185511_5e5ef566-f2fd-4773-b395-075a739096df.jpeg'),
+  ('pote-asturiano','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185608_34443f5e-1cec-43f3-b7e3-ab1fd692e09c.jpeg'),
+  ('tumbet-mallorquin','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185611_1b970252-45a8-4b75-823b-01a16a54fed9.jpeg'),
+  ('sopes-mallorquines','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185604_4c4fa156-0b9a-4001-a0a0-16b49e5975dc.jpeg'),
+  ('coca-de-trempo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185611_74953f7e-b67f-4b3d-9685-29c0c5850a60.jpeg'),
+  ('papas-arrugadas-con-mojo-picon','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185612_ee4e323b-b381-49e8-a885-68a14f5565a8.jpeg'),
+  ('potaje-de-berros','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185608_4a9d1192-8817-4b06-8d58-0adec02f43bd.jpeg'),
+  ('sancocho-canario','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185610_782d110d-15b3-4b73-aea3-fdc63bdf78f2.jpeg'),
+  ('cocido-montanes','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185607_e4bc678b-3f92-454c-9a1a-076825024786.jpeg'),
+  ('caricos-montaneses','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185702_200d70fe-7143-42be-a59b-518dcff7b5f0.jpeg'),
+  ('bonito-con-tomate','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185705_460f0c2d-c1cf-4f31-9a8b-abe3a5efdb0f.jpeg'),
+  ('asadillo-manchego','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185705_a9f9d825-516e-478e-b53a-60acf2e20e4f.jpeg'),
+  ('tiznao-manchego','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185703_008977f9-d27f-40c7-b16f-4179a82def49.jpeg'),
+  ('gachas-manchegas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185703_ef748057-e61a-404d-82f2-a3507cb8071f.jpeg'),
+  ('judiones-de-la-granja','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185653_b5c8e752-0116-4967-9457-bdb38d3935ae.jpeg'),
+  ('patatas-revolconas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185704_e4727738-7cdb-448d-a5cb-eb26858b2112.jpeg'),
+  ('pimientos-asados-del-bierzo','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185658_6c8dbadb-6362-48e5-8007-2df5a4239a5f.jpeg'),
+  ('escalivada','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185752_6390294a-adac-4e9b-9cc5-4ab011dc46b3.jpeg'),
+  ('trinxat-de-la-cerdanya','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185752_ada44f39-588a-4201-98f3-ca2e70b645c1.jpeg'),
+  ('escudella-i-carn-d-olla','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185753_bc07237a-af49-4cdd-952b-00e50aa69f58.jpeg'),
+  ('arroz-al-horno','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185751_1cd1ef67-71b1-41e7-aad9-af25965933e3.jpeg'),
+  ('esgarraet','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185753_a8d81281-e9b5-4451-8ac3-bc41d4267120.jpeg'),
+  ('all-i-pebre-de-anguila','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185750_08abee1f-d0f1-4d74-976e-c5e426cfa93c.jpeg'),
+  ('migas-extremenas','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185751_df09467c-d9c6-49f8-a74c-d47d3c474269.jpeg'),
+  ('zorongollo-extremeno','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185753_8331d7c1-5bc6-4b9c-9379-90386f2f34bd.jpeg'),
+  ('frite-extremeno','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185835_2f007796-f163-4b27-a95f-f7a39f372fde.jpeg'),
+  ('pulpo-a-feira-con-cachelos','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185839_10255522-eb52-4f59-bfc6-3d85504300a1.jpeg'),
+  ('caldo-gallego','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185839_31a64f64-6b6c-4df5-84ed-f713e1dd45de.jpeg'),
+  ('merluza-a-la-gallega','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185836_e010ecdf-7092-4bd1-88ac-f7f35d038bef.jpeg'),
+  ('cocido-madrileno','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185836_b2029d9b-e3b1-4773-9899-32a9f9bbca4d.jpeg'),
+  ('besugo-a-la-madrilena','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185834_15a9c11a-5016-4ebd-973b-ccd40fb66454.jpeg'),
+  ('huevos-estrellados-con-patatas-al-horno','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185835_3f47343b-673d-4b9c-849c-dc4dbc7d4f4e.jpeg'),
+  ('zarangollo-murciano','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185837_9dc2aea1-5d3f-4fd4-a2a6-0fd27cbe2bad.jpeg'),
+  ('michirones','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185926_55a8cfc4-904f-4a4a-80d6-e2dc5823312e.jpeg'),
+  ('ensalada-murciana','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185922_ff942eef-be0e-4a27-8d86-d8b2e951dcf8.jpeg'),
+  ('menestra-de-verduras-navarra','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185926_e9f1545a-c736-49de-b873-98233ef6d1ec.jpeg'),
+  ('bacalao-al-ajoarriero','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185927_d7f7a0b2-64e7-4981-b7cf-2b98dfa427c1.jpeg'),
+  ('cogollos-de-tudela-con-ajos','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185923_a5b88edd-e6fa-4dc0-9f98-0766d9c96013.jpeg'),
+  ('marmitako-de-bonito','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185924_f1ca1d60-d071-4809-bd1b-dbde32eb786b.jpeg'),
+  ('porrusalda','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185922_fe27fd1c-bad2-4015-a38e-5b4388cea3d2.jpeg'),
+  ('bacalao-al-pil-pil','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_185921_4f184db1-6c70-4cce-b734-33f053fa5116.jpeg'),
+  ('caparrones','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_190015_83a0f979-bc21-4eb3-85cf-00a2985fa737.jpeg'),
+  ('bacalao-a-la-riojana','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_190016_35161f29-efaf-41d3-a0e8-73db46ee8bba.jpeg'),
+  ('pochas-a-la-riojana','https://d8j0ntlcm91z4.cloudfront.net/user_3LsTuA68VC81hZGxrYOtdiR8bg6/hf_20261210_190015_8905505b-0d77-4226-af40-57aa305b39a4.jpeg')
+) as v(slug,url)
+where r.slug=v.slug and r.author_id is null and r.image_path is null;

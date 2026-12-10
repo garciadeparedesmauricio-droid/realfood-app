@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, ChevronRight, ScanBarcode, Search } from "lucide-react";
+import { Camera, ChevronRight, CookingPot, ScanBarcode, Search } from "lucide-react";
 
 import { RecipeCard } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
@@ -48,6 +48,22 @@ export default async function HomePage() {
         </div>
         <Button type="submit">Buscar</Button>
       </form>
+
+      <Link
+        href="/recetas-de-la-abuela"
+        className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:bg-primary/10"
+      >
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+          <CookingPot className="size-5" aria-hidden />
+        </span>
+        <span className="flex-1">
+          <span className="block font-medium">Recetas de la abuela</span>
+          <span className="block text-sm text-muted-foreground">
+            Los platos tradicionales de cada comunidad: fabada, marmitako, papas arrugadas… en versión comida real.
+          </span>
+        </span>
+        <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+      </Link>
 
       <Link
         href="/receta-con-fotos"

@@ -26,6 +26,12 @@ export type Database = {
         Update: { code?: string; description_es?: string | null; name_es?: string; sort_order?: number }
         Relationships: []
       }
+      regions: {
+        Row: { code: string; name_es: string; sort_order: number }
+        Insert: { code: string; name_es: string; sort_order?: number }
+        Update: { code?: string; name_es?: string; sort_order?: number }
+        Relationships: []
+      }
       kitchen_equipment: {
         Row: { code: string; icon: string | null; name_es: string; sort_order: number }
         Insert: { code: string; icon?: string | null; name_es: string; sort_order?: number }
@@ -514,6 +520,7 @@ export type Database = {
           processing_level: Database["public"]["Enums"]["processing_level"]
           protein_per_serving: number
           published_at: string | null
+          region_code: string | null
           search_vector: unknown
           servings: number
           slug: string
@@ -544,6 +551,7 @@ export type Database = {
         Update: Partial<Omit<Database["public"]["Tables"]["recipes"]["Insert"], "author_id">>
         Relationships: [
           { foreignKeyName: "recipes_author_id_fkey"; columns: ["author_id"]; isOneToOne: false; referencedRelation: "profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "recipes_region_code_fkey"; columns: ["region_code"]; isOneToOne: false; referencedRelation: "regions"; referencedColumns: ["code"] },
         ]
       }
     }

@@ -1,4 +1,4 @@
-# Realfood App
+# Plato Vivo App
 
 App de recetas de comida real, planificación nutricional semanal y lista de la compra inteligente.
 

@@ -311,7 +311,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           >
             Open Food Facts
           </a>{" "}
-          (licencia ODbL). Valoración orientativa calculada por Realfood.
+          (licencia ODbL). Valoración orientativa calculada por Plato Vivo.
         </p>
       </div>
     </main>

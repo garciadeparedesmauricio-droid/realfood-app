@@ -1,0 +1,10 @@
+# Proyecto Android generado con Bubblewrap (TWA)
+.gradle/
+build/
+app/build/
+local.properties
+*.keystore
+*.jks
+*.aab
+*.apk
+*.idsig

@@ -557,6 +557,10 @@ export type Database = {
       }
     }
     Functions: {
+      delete_my_account: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       record_product_scan: {
         Args: {
           p_barcode: string

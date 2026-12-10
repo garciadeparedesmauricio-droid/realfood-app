@@ -69,6 +69,8 @@ export type Database = {
           name_es: string
           notes_es: string | null
           price_per_kg: number | null
+          price_source: string | null
+          price_updated_on: string | null
           processing_level: Database["public"]["Enums"]["processing_level"]
           protein_100g: number
           salt_100g: number
@@ -97,6 +99,8 @@ export type Database = {
           name_es: string
           notes_es?: string | null
           price_per_kg?: number | null
+          price_source?: string | null
+          price_updated_on?: string | null
           processing_level?: Database["public"]["Enums"]["processing_level"]
           protein_100g?: number
           salt_100g?: number

@@ -1,0 +1,31 @@
+# slug: (precio €/kg nuevo, fuente)  F=Findit (precios online 9-10 dic 2026), C=Junta CLM jun-2026 ajustado con IPC INE oct-2026, O=Oleista/El Demócrata oct-2026, E=estimación por IPC INE oct-2026 de su subclase
+N = {
+'aceite-de-oliva-virgen-extra': (4.75,'O'),  # 4,35 €/l marca blanca 1 l (Mercadona, Carrefour, Dia) / 0,916 kg/l
+'huevo': (4.20,'F'), 'leche-entera': (0.95,'F'),
+'pechuga-de-pollo': (7.70,'C'), 'pechuga-de-pavo': (9.30,'C'), 'lomo-de-cerdo': (7.20,'C'),
+'costillas-de-cerdo': (6.80,'C'), 'entrecot-de-ternera': (25.40,'C'), 'chuletillas-de-cordero': (28.40,'C'),
+'jamon-serrano': (23.00,'C'), 'lubina': (12.60,'C'), 'dorada': (11.50,'C'),
+'patata': (1.40,'F'), 'platano': (2.95,'F'), 'manzana': (2.35,'C'), 'pera': (2.50,'C'), 'naranja': (1.90,'C'),
+'limon': (2.90,'C'), 'brocoli': (2.80,'C'), 'calabacin': (2.40,'C'), 'ajo': (7.40,'C'), 'cebolla': (1.80,'C'),
+'pimiento-verde': (2.90,'C'), 'pimiento-rojo': (3.30,'C'), 'tomate': (2.80,'C'), 'pepino': (1.90,'C'),
+'judias-verdes': (4.80,'C'), 'acelgas': (3.00,'C'), 'uvas': (3.80,'C'), 'melocoton': (3.50,'C'),
+'queso-manchego-curado': (22.00,'C'), 'anacardos-naturales': (15.00,'C'), 'chocolate-negro-85': (18.00,'C'),
+'arroz-redondo': (1.30,'C'), 'garbanzos-secos': (2.50,'C'), 'melva-o-caballa-en-lata-en-aove': (18.00,'C'),
+'sardinas-en-lata-en-aove': (16.00,'C'), 'tomate-triturado-natural': (2.30,'F'), 'copos-de-avena-integral': (3.50,'F'),
+'yogur-natural-sin-azucar': (2.10,'F'),
+# Estimaciones por subclase del IPC (INE, oct-2026 interanual) partiendo del precio anterior
+'frambuesas': (18.00,'E'), 'arandanos': (15.00,'E'), 'fresas': (5.50,'E'), 'mango': (4.00,'E'), 'kiwi': (3.80,'E'),
+'lima': (5.00,'E'), 'cerezas': (9.00,'E'), 'espinacas-frescas': (5.00,'E'), 'rucula': (13.00,'E'), 'canonigos': (13.00,'E'),
+'hojas-de-lechuga-variada': (8.00,'E'), 'kale': (8.00,'E'), 'setas-variadas': (9.00,'E'), 'esparragos-verdes': (7.00,'E'),
+'alcachofa': (4.00,'E'), 'coliflor': (2.50,'E'), 'berenjena': (2.60,'E'), 'calabaza': (2.00,'E'), 'puerro': (2.80,'E'),
+'zanahoria': (1.30,'E'), 'boniato': (2.20,'E'), 'cebolleta': (3.00,'E'), 'tomate-cherry': (4.50,'E'), 'cebolla-morada': (2.20,'E'),
+'patata-nueva': (2.20,'E'), 'filete-de-ternera': (17.00,'E'), 'ternera-picada-magra': (12.00,'E'), 'ternera-para-guisar': (13.00,'E'),
+'morcillo-de-ternera': (12.50,'E'), 'solomillo-de-ternera': (38.00,'E'), 'carrillera-de-ternera': (15.00,'E'), 'rabo-de-ternera': (14.00,'E'),
+'contramuslo-de-pollo-deshuesado': (7.00,'E'), 'pollo-entero-troceado': (3.80,'C'), 'presa-iberica': (24.00,'E'), 'secreto-iberico': (22.00,'E'),
+'conejo-troceado': (8.50,'E'), 'pierna-de-cordero': (17.00,'E'), 'paletilla-de-cordero-lechal': (24.00,'E'), 'cordero-para-guisar': (14.00,'E'),
+'cordero-picado': (13.00,'E'), 'bacalao-fresco': (13.00,'E'), 'bacalao-desalado': (17.00,'E'), 'atun-fresco': (20.00,'E'),
+'calamar': (10.00,'E'), 'sepia': (11.00,'E'), 'almejas': (16.00,'E'), 'pulpo-cocido': (26.00,'E'), 'queso-parmesano': (24.00,'E'),
+'queso-feta': (13.00,'E'), 'yogur-griego-natural': (3.50,'M'), 'pasta-integral': (2.20,'E'), 'quinoa': (7.00,'E'), 'almendras-naturales': (13.00,'E'),
+'bebida-de-avena-sin-azucar': (1.40,'M'), 'bebida-de-soja-sin-azucar': (1.30,'M'), 'bebida-de-almendras-sin-azucar': (1.70,'M'),
+'guisantes-congelados': (2.80,'E'),
+}

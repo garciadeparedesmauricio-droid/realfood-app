@@ -6,7 +6,7 @@
  * Las respuestas se cachean 24 h en Vercel para no saturar el servicio.
  */
 
-const USER_AGENT = "RealfoodApp/0.1 (https://realfood-app.vercel.app)";
+const USER_AGENT = "PlatoVivoApp/0.1 (https://realfood-app.vercel.app)";
 const ONE_DAY = 60 * 60 * 24;
 
 export const BARCODE_RE = /^[0-9]{8,14}$/;

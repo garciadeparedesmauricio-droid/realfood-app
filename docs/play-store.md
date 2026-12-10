@@ -19,14 +19,14 @@ La clave de firma **no está en el repositorio**. Ver `android/README.md`.
 
 ## Ficha de Play Store (español de España)
 
-**Nombre de la app** (máx. 30): `Realfood: recetas comida real`
+**Nombre de la app** (máx. 30): `Plato Vivo: recetas y menú`
 
 **Descripción breve** (máx. 80): `Recetas saludables, menú semanal con tus macros y lista de la compra automática.`
 
 **Descripción completa:**
 
 ```
-Realfood te ayuda a comer comida real sin complicarte: recetas con materia prima, aceite de oliva virgen extra y cero azúcares añadidos, un menú semanal ajustado a ti y la lista de la compra hecha sola.
+Plato Vivo te ayuda a comer comida real sin complicarte: recetas con materia prima, aceite de oliva virgen extra y cero azúcares añadidos, un menú semanal ajustado a ti y la lista de la compra hecha sola.
 
 RECETAS DE COMIDA REAL
 • Más de 1.500 recetas de dieta mediterránea con foto.

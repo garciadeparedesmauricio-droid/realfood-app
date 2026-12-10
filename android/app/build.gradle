@@ -24,8 +24,8 @@ def twaManifest = [
     applicationId: 'app.vercel.realfood_app.twa',
     hostName: 'realfood-app.vercel.app', // The domain being opened in the TWA.
     launchUrl: '/', // The start path for the TWA. Must be relative to the domain.
-    name: 'Realfood · Recetas de comida real', // The application name.
-    launcherName: 'Realfood', // The name shown on the Android Launcher.
+    name: 'Plato Vivo · Recetas de comida real', // The application name.
+    launcherName: 'Plato Vivo', // The name shown on the Android Launcher.
     themeColor: '#2F8A4F', // The color used for the status bar.
     themeColorDark: '#1A221C', // The color used for the dark status bar.
     navigationColor: '#F7FAF5', // The color used for the navigation bar.

@@ -23,7 +23,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Leaf className="size-5 text-primary" aria-hidden />
-          Realfood
+          Plato Vivo
         </Link>
         <nav className="flex items-center gap-1">
           <Link

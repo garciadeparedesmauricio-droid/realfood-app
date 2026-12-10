@@ -1,8 +1,8 @@
 {
   "packageId": "app.vercel.realfood_app.twa",
   "host": "realfood-app.vercel.app",
-  "name": "Realfood · Recetas de comida real",
-  "launcherName": "Realfood",
+  "name": "Plato Vivo · Recetas de comida real",
+  "launcherName": "Plato Vivo",
   "display": "standalone",
   "themeColor": "#2F8A4F",
   "themeColorDark": "#1A221C",

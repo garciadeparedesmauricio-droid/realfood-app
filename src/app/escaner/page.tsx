@@ -100,7 +100,7 @@ export default async function ScannerPage() {
       <p className="flex gap-2 text-xs text-muted-foreground">
         <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
         Los datos de los productos vienen de Open Food Facts, una base de datos abierta y colaborativa.
-        La valoración es orientativa y la calcula Realfood.
+        La valoración es orientativa y la calcula Plato Vivo.
       </p>
     </main>
   );

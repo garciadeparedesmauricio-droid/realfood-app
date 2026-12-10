@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Realfood · Recetas de comida real",
-    short_name: "Realfood",
+    name: "Plato Vivo · Recetas de comida real",
+    short_name: "Plato Vivo",
     description: "Recetas saludables, planificador semanal y lista de la compra.",
     lang: "es-ES",
     dir: "ltr",

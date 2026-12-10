@@ -8,13 +8,13 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Realfood · Recetas de comida real",
-    template: "%s · Realfood",
+    default: "Plato Vivo · Recetas de comida real",
+    template: "%s · Plato Vivo",
   },
   description:
     "Recetas saludables de comida real, planificación nutricional semanal y lista de la compra inteligente.",
-  applicationName: "Realfood",
-  appleWebApp: { capable: true, title: "Realfood", statusBarStyle: "default" },
+  applicationName: "Plato Vivo",
+  appleWebApp: { capable: true, title: "Plato Vivo", statusBarStyle: "default" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

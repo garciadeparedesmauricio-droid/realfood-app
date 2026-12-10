@@ -1,6 +1,6 @@
 /** Datos de contacto y responsable que aparecen en la política de privacidad. */
 export const LEGAL = {
-  appName: "Realfood",
+  appName: "Plato Vivo",
   /** Responsable del tratamiento (persona física o empresa). */
   controllerName: "Mauricio García de Paredes",
   /** Correo de contacto para privacidad y borrado de datos. */

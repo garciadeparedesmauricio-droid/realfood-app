@@ -1,6 +1,6 @@
-// Service worker mínimo de Realfood: solo muestra una página sin conexión.
+// Service worker mínimo de Plato Vivo: solo muestra una página sin conexión.
 // No cachea datos de usuario ni páginas con sesión.
-const CACHE = "realfood-offline-v1";
+const CACHE = "platovivo-offline-v1";
 const OFFLINE_URL = "/offline.html";
 
 self.addEventListener("install", (event) => {

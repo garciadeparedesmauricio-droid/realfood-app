@@ -6,10 +6,15 @@ import { redirect } from "next/navigation";
 import {
   generateRecipeFromPhotos,
   PhotoRecipeError,
+  RECIPE_VARIANTS,
+  type CatalogIngredient,
   type PhotoInput,
+  type RecipeVariant,
 } from "@/lib/photo-recipe/ai";
+import type { PhotoRecipeOutput } from "@/lib/photo-recipe/schema";
 import { sanitizeRecipe } from "@/lib/photo-recipe/sanitize";
 import { createClient } from "@/lib/supabase/server";
+type SupabaseServer = Awaited<ReturnType<typeof createClient>>;
 import type { Enums } from "@/types/database";
 
 export type CreatePhotoRecipeInput = {
@@ -20,12 +25,22 @@ export type CreatePhotoRecipeInput = {
   paths: string[];
 };
 
+export type PhotoRecipeOption = {
+  slug: string;
+  title: string;
+  /** Enfoque de la propuesta ("Rápida", "Ligera"…); null en modo plato. */
+  label: string | null;
+  kcal: number | null;
+  protein: number | null;
+  minutes: number | null;
+};
+
 export type CreatePhotoRecipeResult =
-  | { ok: true; slug: string }
+  | { ok: true; recipes: PhotoRecipeOption[]; detected: string[] }
   | { ok: false; error: string; detected?: string[] };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 6;
 
 function mediaTypeOf(path: string): PhotoInput["mediaType"] {
   if (path.endsWith(".png")) return "image/png";
@@ -110,45 +125,129 @@ export async function createPhotoRecipe(
   const catalog = catalogRes.data ?? [];
   if (catalog.length === 0) return fail("No hemos podido cargar el catálogo de ingredientes.");
 
-  // 3. IA.
-  let ai;
-  try {
-    ai = await generateRecipeFromPhotos({
-      mode,
-      servings,
-      notes,
-      photos,
-      catalog,
-      profile: {
-        allergens: (allergensRes.data ?? []).map((a) => a.allergens?.name_es).filter((x): x is string => !!x),
-        diets: (dietsRes.data ?? []).map((d) => d.diets?.name_es).filter((x): x is string => !!x),
-        equipment: (equipmentRes.data ?? []).map((e) => e.equipment_code),
-      },
-    });
-  } catch (error) {
-    console.error("photo-recipe AI error", error);
+  // 3. IA. En modo "lo que tengo" se piden varias propuestas en paralelo,
+  //    cada una con un enfoque distinto; en modo "plato", una sola receta.
+  const profile = {
+    allergens: (allergensRes.data ?? []).map((a) => a.allergens?.name_es).filter((x): x is string => !!x),
+    diets: (dietsRes.data ?? []).map((d) => d.diets?.name_es).filter((x): x is string => !!x),
+    equipment: (equipmentRes.data ?? []).map((e) => e.equipment_code),
+  };
+  const variants: (RecipeVariant | undefined)[] = mode === "ingredients" ? [...RECIPE_VARIANTS] : [undefined];
+  const settled = await Promise.allSettled(
+    variants.map((variant) =>
+      generateRecipeFromPhotos({ mode, variant, servings, notes, photos, catalog, profile }),
+    ),
+  );
+
+  const answers = settled.flatMap((r, i) =>
+    r.status === "fulfilled" ? [{ ...r.value, variant: variants[i] }] : [],
+  );
+  if (answers.length === 0) {
+    const reason = settled.find((r): r is PromiseRejectedResult => r.status === "rejected")?.reason;
+    console.error("photo-recipe AI error", reason);
     return fail(
-      error instanceof PhotoRecipeError
-        ? error.message
+      reason instanceof PhotoRecipeError
+        ? reason.message
         : "La IA no ha podido analizar las fotos. Vuelve a intentarlo.",
     );
   }
 
-  const out = ai.output;
-  if (!out.usable) {
+  const detected = [...new Set(answers.flatMap((a) => a.output.detected_items))].slice(0, 60);
+  const usable = answers.filter((a) => a.output.usable);
+  if (usable.length === 0) {
     return fail(
-      out.message_es || "No vemos suficiente comida en las fotos para hacer una receta.",
-      out.detected_items,
+      answers[0].output.message_es || "No vemos suficiente comida en las fotos para hacer una receta.",
+      detected,
     );
   }
 
-  const recipe = sanitizeRecipe(out, servings);
-  if (recipe.ingredients.length === 0 || recipe.steps.length === 0) {
-    return fail("La receta propuesta no tenía ingredientes o pasos válidos. Prueba con otras fotos.", out.detected_items);
+  // 4. Guarda cada propuesta como receta privada (en orden, para reutilizar
+  //    los ingredientes nuevos que cree la primera). Se saltan títulos repetidos.
+  const catalogBySlug = new Map(catalog.map((c) => [c.slug, c]));
+  const seenTitles = new Set<string>();
+  const saved: { id: string; slug: string; title: string; label: string | null }[] = [];
+  for (const answer of usable) {
+    const titleKey = answer.output.title.trim().toLowerCase();
+    if (seenTitles.has(titleKey)) continue;
+    seenTitles.add(titleKey);
+    const recipe = await saveRecipe(supabase, user.id, answer.output, servings, catalogBySlug);
+    if (recipe) saved.push({ ...recipe, label: answer.variant?.label ?? null });
   }
 
-  // 4. Ingredientes nuevos (privados del usuario) para lo que no está en el catálogo.
-  const catalogBySlug = new Map(catalog.map((c) => [c.slug, c]));
+  if (saved.length === 0) {
+    return fail("La IA no ha propuesto ninguna receta válida con estos ingredientes. Prueba con otras fotos.", detected);
+  }
+
+  // 5. Foto de portada: en modo "plato", la primera foto del usuario.
+  if (mode === "dish" && photoBlobs[0]) {
+    const coverPath = `${user.id}/${saved[0].id}/cover.${paths[0].split(".").pop() ?? "jpg"}`;
+    const { error: uploadError } = await supabase.storage
+      .from("recipe-images")
+      .upload(coverPath, photoBlobs[0], { contentType: photos[0].mediaType, upsert: true });
+    if (!uploadError) {
+      await supabase.from("recipes").update({ image_path: coverPath }).eq("id", saved[0].id);
+    }
+  }
+
+  // 6. Enlaza las propuestas con el análisis y lo da por terminado.
+  const { error: linkError } = await supabase
+    .from("photo_recipe_scan_recipes")
+    .insert(saved.map((r, position) => ({ scan_id: input.scanId, recipe_id: r.id, position })));
+  if (linkError) console.error("photo-recipe scan_recipes insert", linkError);
+
+  await supabase
+    .from("photo_recipe_scans")
+    .update({
+      status: "completed",
+      recipe_id: saved[0].id,
+      detected_items: detected,
+      model: answers[0].model,
+      input_tokens: answers.reduce((n, a) => n + a.inputTokens, 0),
+      output_tokens: answers.reduce((n, a) => n + a.outputTokens, 0),
+      completed_at: new Date().toISOString(),
+    })
+    .eq("id", input.scanId);
+
+  // Macros calculados por la base de datos para enseñar las opciones.
+  const { data: stats } = await supabase
+    .from("recipes")
+    .select("id, kcal_per_serving, protein_per_serving, total_minutes")
+    .in("id", saved.map((r) => r.id));
+  const statsById = new Map((stats ?? []).map((r) => [r.id, r]));
+
+  revalidatePath("/receta-con-fotos");
+  return {
+    ok: true,
+    detected,
+    recipes: saved.map((r) => {
+      const st = statsById.get(r.id);
+      return {
+        slug: r.slug,
+        title: r.title,
+        label: r.label,
+        kcal: st ? Math.round(st.kcal_per_serving) : null,
+        protein: st ? st.protein_per_serving : null,
+        minutes: st?.total_minutes ?? null,
+      };
+    }),
+  };
+}
+
+/**
+ * Guarda una receta propuesta por la IA como receta privada del usuario,
+ * creando ingredientes privados para lo que no esté en el catálogo.
+ * Devuelve null si no se ha podido guardar.
+ */
+async function saveRecipe(
+  supabase: SupabaseServer,
+  userId: string,
+  out: PhotoRecipeOutput,
+  servings: number,
+  catalogBySlug: Map<string, CatalogIngredient & { id: string }>,
+): Promise<{ id: string; slug: string; title: string } | null> {
+  const recipe = sanitizeRecipe(out, servings);
+  if (recipe.ingredients.length === 0 || recipe.steps.length === 0) return null;
+
   const resolved: {
     ingredient_id: string;
     quantity: number;
@@ -169,8 +268,9 @@ export async function createPhotoRecipe(
       const { data: existing } = await supabase
         .from("ingredients")
         .select("id, unit_weight_g")
-        .eq("created_by", user.id)
+        .eq("created_by", userId)
         .ilike("name_es", ing.name_es)
+        .limit(1)
         .maybeSingle();
       if (existing) {
         ingredientId = existing.id;
@@ -180,7 +280,7 @@ export async function createPhotoRecipe(
         const { data: created, error } = await supabase
           .from("ingredients")
           .insert({
-            created_by: user.id,
+            created_by: userId,
             name_es: ing.name_es,
             slug: "",
             aisle: n.aisle,
@@ -232,15 +332,12 @@ export async function createPhotoRecipe(
     });
   }
 
-  if (resolved.length === 0) {
-    return fail("No hemos podido encajar los ingredientes en el catálogo. Prueba con otras fotos.", out.detected_items);
-  }
+  if (resolved.length === 0) return null;
 
-  // 5. Receta privada del usuario.
   const { data: created, error: recipeError } = await supabase
     .from("recipes")
     .insert({
-      author_id: user.id,
+      author_id: userId,
       title: recipe.title,
       slug: "",
       description: recipe.description,
@@ -258,7 +355,7 @@ export async function createPhotoRecipe(
     .single();
   if (recipeError || !created) {
     console.error("photo-recipe recipe insert", recipeError);
-    return fail("No hemos podido guardar la receta.", out.detected_items);
+    return null;
   }
 
   const { error: ingError } = await supabase.from("recipe_ingredients").insert(
@@ -267,7 +364,7 @@ export async function createPhotoRecipe(
   if (ingError) {
     console.error("photo-recipe recipe_ingredients insert", ingError);
     await supabase.from("recipes").delete().eq("id", created.id);
-    return fail("No hemos podido guardar los ingredientes de la receta.", out.detected_items);
+    return null;
   }
 
   await Promise.all([
@@ -283,32 +380,7 @@ export async function createPhotoRecipe(
       : null,
   ]);
 
-  // 6. Foto de portada: en modo "plato", la primera foto del usuario.
-  if (mode === "dish" && photoBlobs[0]) {
-    const coverPath = `${user.id}/${created.id}/cover.${paths[0].split(".").pop() ?? "jpg"}`;
-    const { error: uploadError } = await supabase.storage
-      .from("recipe-images")
-      .upload(coverPath, photoBlobs[0], { contentType: photos[0].mediaType, upsert: true });
-    if (!uploadError) {
-      await supabase.from("recipes").update({ image_path: coverPath }).eq("id", created.id);
-    }
-  }
-
-  await supabase
-    .from("photo_recipe_scans")
-    .update({
-      status: "completed",
-      recipe_id: created.id,
-      detected_items: out.detected_items,
-      model: ai.model,
-      input_tokens: ai.inputTokens,
-      output_tokens: ai.outputTokens,
-      completed_at: new Date().toISOString(),
-    })
-    .eq("id", input.scanId);
-
-  revalidatePath("/receta-con-fotos");
-  return { ok: true, slug: created.slug };
+  return { id: created.id, slug: created.slug, title: recipe.title };
 }
 
 /** Borra una receta propia (y su registro de análisis queda sin receta). */

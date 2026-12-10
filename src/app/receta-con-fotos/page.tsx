@@ -11,7 +11,7 @@ import { PhotoRecipeForm } from "./photo-recipe-form";
 
 export const metadata: Metadata = {
   title: "Receta con fotos",
-  description: "Haz fotos de lo que tienes en casa y la IA te propone una receta de comida real.",
+  description: "Haz fotos de lo que tienes en casa y la IA te propone varias recetas de comida real.",
 };
 
 // El análisis con IA puede tardar ~40 s: margen para la Server Action.
@@ -27,7 +27,7 @@ export default async function PhotoRecipePage() {
   const { data: scans } = await supabase
     .from("photo_recipe_scans")
     .select(
-      "id, mode, status, error_message, created_at, recipes(slug, title, image_path, kcal_per_serving, protein_per_serving)",
+      "id, mode, status, error_message, created_at, recipes(slug, title, image_path, kcal_per_serving, protein_per_serving), photo_recipe_scan_recipes(position, recipes(slug, title, image_path, kcal_per_serving, protein_per_serving))",
     )
     .order("created_at", { ascending: false })
     .limit(20);
@@ -42,8 +42,9 @@ export default async function PhotoRecipePage() {
           Receta con fotos
         </h1>
         <p className="text-muted-foreground">
-          Haz de 3 a 5 fotos de lo que tienes en la nevera o de un plato que te guste. Te
-          proponemos una receta de comida real con sus macros, lista para añadir a tu plan.
+          Haz hasta 6 fotos de lo que tienes en la nevera y la despensa y te proponemos 3
+          recetas de comida real con sus macros. También puedes fotografiar un plato para
+          sacar su receta.
         </p>
       </header>
 
@@ -53,32 +54,39 @@ export default async function PhotoRecipePage() {
         <section className="space-y-3">
           <h2 className="text-lg font-semibold">Tus recetas con fotos</h2>
           <ul className="divide-y rounded-xl border">
-            {scans.map((scan) => {
-              const recipe = scan.recipes;
-              const image = recipe ? recipeImageUrl(recipe.image_path) : null;
+            {scans.flatMap((scan) => {
               const when = dateFormat.format(new Date(scan.created_at));
-              if (recipe) {
-                return (
-                  <li key={scan.id}>
-                    <Link
-                      href={`/recetas/${recipe.slug}`}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-accent"
-                    >
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
-                        {image && <Image src={image} alt="" fill sizes="48px" quality={70} className="object-cover" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium">{recipe.title}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {when} · {scan.mode === "dish" ? "Plato" : "Lo que tenía"} ·{" "}
-                          {formatNumber(Math.round(recipe.kcal_per_serving))} kcal ·{" "}
-                          {formatNumber(recipe.protein_per_serving)} g proteína
-                        </p>
-                      </div>
-                      <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
-                    </Link>
-                  </li>
-                );
+              // Análisis con varias propuestas; los antiguos solo tienen recipe_id.
+              const options = [...(scan.photo_recipe_scan_recipes ?? [])]
+                .sort((x, y) => x.position - y.position)
+                .map((o) => o.recipes)
+                .filter((r) => r !== null);
+              const recipes = options.length > 0 ? options : scan.recipes ? [scan.recipes] : [];
+              if (recipes.length > 0) {
+                return recipes.map((recipe) => {
+                  const image = recipeImageUrl(recipe.image_path);
+                  return (
+                    <li key={`${scan.id}-${recipe.slug}`}>
+                      <Link
+                        href={`/recetas/${recipe.slug}`}
+                        className="flex items-center gap-3 px-4 py-3 hover:bg-accent"
+                      >
+                        <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
+                          {image && <Image src={image} alt="" fill sizes="48px" quality={70} className="object-cover" />}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-medium">{recipe.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {when} · {scan.mode === "dish" ? "Plato" : "Lo que tenía"} ·{" "}
+                            {formatNumber(Math.round(recipe.kcal_per_serving))} kcal ·{" "}
+                            {formatNumber(recipe.protein_per_serving)} g proteína
+                          </p>
+                        </div>
+                        <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+                      </Link>
+                    </li>
+                  );
+                });
               }
               return (
                 <li key={scan.id} className="flex items-start gap-3 px-4 py-3 text-sm">

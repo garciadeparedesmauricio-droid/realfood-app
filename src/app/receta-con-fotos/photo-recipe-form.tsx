@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Camera, ImagePlus, Loader2, Refrigerator, Sparkles, UtensilsCrossed, X } from "lucide-react";
+import { Camera, ChevronRight, Clock, Flame, ImagePlus, Loader2, Refrigerator, RotateCcw, Sparkles, UtensilsCrossed, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
-import { cn } from "@/lib/utils";
-import { createPhotoRecipe } from "./actions";
+import { cn, formatNumber } from "@/lib/utils";
+import { createPhotoRecipe, type PhotoRecipeOption } from "./actions";
 
-const MAX_PHOTOS = 5;
+const MAX_PHOTOS = 6;
 const RECOMMENDED_PHOTOS = 3;
 /** Lado largo máximo: lo que el modelo de visión aprovecha sin recortar. */
 const MAX_EDGE = 1568;
@@ -57,6 +58,7 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [error, setError] = useState<string | null>(null);
   const [detected, setDetected] = useState<string[]>([]);
+  const [options, setOptions] = useState<PhotoRecipeOption[]>([]);
   const [, startTransition] = useTransition();
 
   const busy = phase !== "idle";
@@ -99,6 +101,7 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
     if (photos.length === 0 || busy) return;
     setError(null);
     setDetected([]);
+    setOptions([]);
     setPhase("uploading");
 
     const scanId = crypto.randomUUID();
@@ -120,7 +123,13 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
     setPhase("thinking");
     const result = await createPhotoRecipe({ scanId, mode, servings, notes, paths });
     if (result.ok) {
-      startTransition(() => router.push(`/recetas/${result.slug}`));
+      if (result.recipes.length === 1) {
+        startTransition(() => router.push(`/recetas/${result.recipes[0].slug}`));
+        return;
+      }
+      setPhase("idle");
+      setOptions(result.recipes);
+      setDetected(result.detected);
       return;
     }
     setPhase("idle");
@@ -142,7 +151,10 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
             <button
               key={value}
               type="button"
-              onClick={() => setMode(value)}
+              onClick={() => {
+                setMode(value);
+                setOptions([]);
+              }}
               aria-pressed={mode === value}
               className={cn(
                 "flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors",
@@ -165,7 +177,7 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
           <span className="text-xs text-muted-foreground">Mejor de {RECOMMENDED_PHOTOS} a {MAX_PHOTOS}</span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {photos.map((p, i) => (
             <div key={p.id} className="relative aspect-square overflow-hidden rounded-lg bg-muted">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -268,19 +280,25 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
         {phase === "uploading"
           ? "Subiendo fotos…"
           : phase === "thinking"
-            ? "Pensando tu receta…"
-            : "Crear receta"}
+            ? mode === "ingredients"
+              ? "Pensando tus recetas…"
+              : "Pensando tu receta…"
+            : mode === "ingredients"
+              ? "Proponer recetas"
+              : "Crear receta"}
       </Button>
 
       <div aria-live="polite" className="space-y-2 text-sm">
         {phase === "thinking" && (
           <p className="text-muted-foreground">
-            La IA está mirando tus fotos y calculando los macros. Suele tardar entre 20 y 40 segundos.
+            {mode === "ingredients"
+              ? "La IA está mirando tus fotos y preparando 3 recetas distintas con sus macros. Suele tardar entre 30 y 60 segundos."
+              : "La IA está mirando tus fotos y calculando los macros. Suele tardar entre 20 y 40 segundos."}
           </p>
         )}
-        {photos.length > 0 && photos.length < RECOMMENDED_PHOTOS && phase === "idle" && !error && (
+        {photos.length > 0 && photos.length < RECOMMENDED_PHOTOS && phase === "idle" && !error && options.length === 0 && (
           <p className="text-muted-foreground">
-            Con {RECOMMENDED_PHOTOS} fotos o más la receta sale mejor, pero ya puedes probar.
+            Con {RECOMMENDED_PHOTOS} fotos o más las recetas salen mejor, pero ya puedes probar.
           </p>
         )}
         {error && <p className="rounded-lg bg-destructive/10 p-3 text-destructive">{error}</p>}
@@ -288,6 +306,58 @@ export function PhotoRecipeForm({ userId }: { userId: string }) {
           <p className="text-muted-foreground">Hemos visto: {detected.join(", ")}.</p>
         )}
       </div>
+
+      {options.length > 0 && (
+        <section className="space-y-3" aria-labelledby="photo-recipe-options">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="photo-recipe-options" className="text-lg font-semibold">
+              {options.length} recetas con lo que tienes
+            </h2>
+            <Button type="button" variant="ghost" size="sm" onClick={submit} disabled={busy}>
+              <RotateCcw aria-hidden />
+              Otras ideas
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Se han guardado en tus recetas. Abre la que más te apetezca.
+          </p>
+          <ul className="space-y-2">
+            {options.map((r) => (
+              <li key={r.slug}>
+                <Link
+                  href={`/recetas/${r.slug}`}
+                  className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-accent"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    {r.label && (
+                      <span className="inline-block rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                        {r.label}
+                      </span>
+                    )}
+                    <p className="font-medium leading-snug">{r.title}</p>
+                    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      {r.minutes != null && (
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="size-3.5" aria-hidden />
+                          {r.minutes} min
+                        </span>
+                      )}
+                      {r.kcal != null && (
+                        <span className="inline-flex items-center gap-1">
+                          <Flame className="size-3.5" aria-hidden />
+                          {formatNumber(r.kcal)} kcal
+                        </span>
+                      )}
+                      {r.protein != null && <span>{formatNumber(r.protein)} g proteína</span>}
+                    </p>
+                  </div>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

@@ -18,6 +18,8 @@ export type PhotoInput = { mediaType: "image/jpeg" | "image/png" | "image/webp";
 
 export type GenerateParams = {
   mode: "ingredients" | "dish";
+  /** Enfoque de esta propuesta cuando se piden varias recetas a la vez. */
+  variant?: RecipeVariant;
   servings: number;
   notes: string | null;
   photos: PhotoInput[];
@@ -64,6 +66,36 @@ const MODE_INSTRUCTIONS = {
     "Las fotos muestran un plato ya hecho. Reconócelo y escribe la receta para prepararlo en casa en versión comida real, con sus ingredientes y cantidades.",
 } as const;
 
+/**
+ * Enfoques de las propuestas en modo "lo que tengo". Se piden en paralelo,
+ * cada una con un enfoque distinto, para que las opciones no se repitan.
+ */
+export const RECIPE_VARIANTS = [
+  {
+    key: "main",
+    label: "Plato completo",
+    prompt:
+      "Propuesta 1 de 3: un plato principal completo y equilibrado, el que mejor aprovecha lo que se ve.",
+  },
+  {
+    key: "quick",
+    label: "Rápida",
+    prompt:
+      "Propuesta 2 de 3: una receta rápida, lista en 20 minutos o menos sumando preparación y cocción, con pocos pasos.",
+  },
+  {
+    key: "light",
+    label: "Ligera",
+    prompt:
+      "Propuesta 3 de 3: una receta ligera, ideal para cenar, con otra técnica u otro tipo de plato (crema, ensalada templada, al horno, revuelto, salteado…).",
+  },
+] as const;
+
+export type RecipeVariant = (typeof RECIPE_VARIANTS)[number];
+
+const VARIANTS_NOTE =
+  "Se generan 3 propuestas por separado (plato completo, rápida y ligera). Cíñete a la tuya y no hagas el mismo plato que encajaría en las otras dos: cambia el ingrediente principal o la forma de cocinarlo.";
+
 function catalogBlock(catalog: CatalogIngredient[]) {
   const lines = [...catalog]
     .sort((a, b) => a.slug.localeCompare(b.slug))
@@ -83,6 +115,7 @@ export async function generateRecipeFromPhotos(params: GenerateParams) {
   const { profile } = params;
   const userText = [
     MODE_INSTRUCTIONS[params.mode],
+    params.variant ? `${params.variant.prompt}\n${VARIANTS_NOTE}` : "",
     `Raciones: ${params.servings}.`,
     profile.allergens.length
       ? `Alergias e intolerancias (prohibido usarlas): ${profile.allergens.join(", ")}.`
